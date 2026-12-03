@@ -4,10 +4,8 @@
 
 <div align="center">
 
-[**Featured extensions**](#featured-extensions) &nbsp;·&nbsp; [**Download extensions**](#extensions) &nbsp;·&nbsp; [**Install in Edge or Brave**](#install) &nbsp;·&nbsp; [**Update an extension**](#update)
+[**Featured extensions**](#featured-extensions) &nbsp;·&nbsp; [**Download extensions**](#extensions) &nbsp;·&nbsp; [**Install in your browser**](#install) &nbsp;·&nbsp; [**Update an extension**](#update)
 
-![Microsoft Edge](https://img.shields.io/badge/Browser-Microsoft%20Edge-0078D4)
-![Brave](https://img.shields.io/badge/Browser-Brave-FB542B)
 ![Manifest V3](https://img.shields.io/badge/Extensions-Manifest%20V3-245D48)
 
 **No ads** · **No lag from ad scripts** · **Clean, clutter-free UI** · **Easy to install and use**
@@ -18,7 +16,7 @@
 
 **Thoughtfully built by Pranav Patel to make everyday browsing and web development easier.**
 
-A collection of browser extensions for Microsoft Edge and Brave, built for everyday browsing and web development. Includes tools for live CSS editing, SEO inspection, asset discovery, DNS lookups, QR codes, and password generation with bcrypt hashing. Each extension includes source code and a downloadable ZIP.
+A collection of browser extensions built for everyday browsing and web development. Includes tools for live CSS editing, SEO inspection, asset discovery, DNS lookups, QR codes, and password generation with bcrypt hashing. Each extension includes source code and a downloadable ZIP.
 
 > Built for personal use and web development practice. Install and use these extensions at your own discretion.
 
@@ -55,8 +53,10 @@ cleared from the popup.
 
 ## Install
 
+Use any browser that supports loading unpacked Chromium Manifest V3 extensions.
+
 1. Download the ZIP for the extension you want and extract it.
-2. Open `edge://extensions` in Microsoft Edge or `brave://extensions` in Brave.
+2. Open your browser’s **Extensions** page.
 3. Enable **Developer mode** and click **Load unpacked**.
 4. Select the extracted folder containing `manifest.json`.
 5. Pin the extension from your browser’s Extensions menu for quick access.
