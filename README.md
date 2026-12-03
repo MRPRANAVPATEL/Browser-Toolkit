@@ -28,7 +28,7 @@ Click the toolbar icon and select an element or section. Change styles in
 the quick fields or type CSS directly into the editable patch box. Preview
 the result on the page, then copy the patch into your stylesheet.
 
-[**Download CSS Patch**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/CSSPatch.zip) · [View source](./extensions/CSSPatch/)
+[**Download CSS Patch**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) · [View source](./CSSPatch/)
 
 ### Password Kit
 
@@ -38,18 +38,18 @@ Local history marks copied entries and keeps them masked until you reveal
 them. History is stored as plaintext in this browser profile and can be
 cleared from the popup.
 
-[**Download Password Kit**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/PasswordKit.zip) · [View source](./extensions/PasswordKit/)
+[**Download Password Kit**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) · [View source](./PasswordKit/)
 
 ## Extensions
 
 | Extension | What it does | Source | Download |
 | --- | --- | --- | --- |
-| CSS Patch | Select an element, preview CSS changes live, and copy the patch. | [Source](./extensions/CSSPatch/) | [CSSPatch.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/CSSPatch.zip) |
-| Password Kit | Generate a configurable password, copy it, or hash it with bcrypt. Password history stays in your browser profile as plaintext. | [Source](./extensions/PasswordKit/) | [PasswordKit.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/PasswordKit.zip) |
-| Tab QR | Create a QR code for the current tab or text you paste. | [Source](./extensions/TabQR/) | [TabQR.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/TabQR.zip) |
-| Asset Finder | Find, preview, and download images and backgrounds from a page. | [Source](./extensions/AssetFinder/) | [AssetFinder.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/AssetFinder.zip) |
-| MetaLens | Inspect titles, descriptions, canonicals, headings, and other page SEO metadata. | [Source](./extensions/MetaLens/) | [MetaLens.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/MetaLens.zip) |
-| DNS Checker | Look up DNS records and compare answers from Cloudflare and Google. | [Source](./extensions/DNSChecker/) | [DNSChecker.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/downloads/DNSChecker.zip) |
+| CSS Patch | Select an element, preview CSS changes live, and copy the patch. | [Source](./CSSPatch/) | [CSSPatch.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) |
+| Password Kit | Generate a configurable password, copy it, or hash it with bcrypt. Password history stays in your browser profile as plaintext. | [Source](./PasswordKit/) | [PasswordKit.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) |
+| Tab QR | Create a QR code for the current tab or text you paste. | [Source](./TabQR/) | [TabQR.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/TabQR.zip) |
+| Asset Finder | Find, preview, and download images and backgrounds from a page. | [Source](./AssetFinder/) | [AssetFinder.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AssetFinder.zip) |
+| MetaLens | Inspect titles, descriptions, canonicals, headings, and other page SEO metadata. | [Source](./MetaLens/) | [MetaLens.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/MetaLens.zip) |
+| DNS Checker | Look up DNS records and compare answers from Cloudflare and Google. | [Source](./DNSChecker/) | [DNSChecker.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/DNSChecker.zip) |
 
 ## Install
 
@@ -61,7 +61,7 @@ Use any browser that supports loading unpacked Chromium Manifest V3 extensions.
 4. Select the extracted folder containing `manifest.json`.
 5. Pin the extension from your browser’s Extensions menu for quick access.
 
-You can also clone the repository and load an individual folder from `extensions/` directly.
+You can also clone the repository and load an individual extension folder directly from the repository root.
 
 ## Update
 
