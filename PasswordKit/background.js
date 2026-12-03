@@ -4,9 +4,10 @@ let writes = Promise.resolve()
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (sender.url !== chrome.runtime.getURL('popup.html') || message?.type !== 'history') return
-  const {action, password} = message
-  if (!['clear', 'generate', 'copy'].includes(action)) return
-  if (action !== 'clear' && (typeof password !== 'string' || !password)) return
+  const {action, password, id} = message
+  if (!['clear', 'generate', 'copy', 'delete'].includes(action)) return
+  if (action === 'delete' && (typeof id !== 'string' || !id)) return
+  if (['generate', 'copy'].includes(action) && (typeof password !== 'string' || !password)) return
 
   const update = writes.then(async () => {
     if (action === 'clear') {

@@ -22,30 +22,28 @@ A collection of browser extensions built for everyday browsing and web developme
 
 ## Featured extensions
 
-### CSS Patch
+### StylePin
 
-Click the toolbar icon and select an element or section. Change styles in
-the quick fields or type CSS directly into the editable patch box. Preview
-the result on the page, then copy the patch into your stylesheet.
+StylePin upgrades CSS Patch with a box-model overlay, edits across multiple
+elements, and a Before / After preview. Pick an element, edit its CSS live,
+then copy the patch into your stylesheet.
 
-[**Download CSS Patch**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) · [View source](./CSSPatch/)
+[**Download StylePin**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) · [View source](./CSSPatch/)
 
-### Password Kit
+### Hashsmith
 
-Generate a 12-character password by default, customize the length and
-allowed characters, or turn an existing password into a bcrypt hash.
-Local history marks copied entries and keeps them masked until you reveal
-them. History is stored as plaintext in this browser profile and can be
-cleared from the popup.
+Hashsmith generates customizable passwords and passphrases, then creates or
+verifies bcrypt hashes locally. You can turn off password history or clear it
+from the popup. Saved history stays in this browser profile as plaintext.
 
-[**Download Password Kit**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) · [View source](./PasswordKit/)
+[**Download Hashsmith**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) · [View source](./PasswordKit/)
 
 ## Extensions
 
 | Extension | What it does | Source | Download |
 | --- | --- | --- | --- |
-| CSS Patch | Select an element, preview CSS changes live, and copy the patch. | [Source](./CSSPatch/) | [CSSPatch.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) |
-| Password Kit | Generate a configurable password, copy it, or hash it with bcrypt. Password history stays in your browser profile as plaintext. | [Source](./PasswordKit/) | [PasswordKit.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) |
+| StylePin (CSS Patch) | Inspect the box model, preview CSS changes across elements, and copy the patch. | [Source](./CSSPatch/) | [CSSPatch.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) |
+| Hashsmith (Password Kit) | Generate passwords and passphrases, then create or verify bcrypt hashes locally. | [Source](./PasswordKit/) | [PasswordKit.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) |
 | Tab QR | Create a QR code for the current tab or text you paste. | [Source](./TabQR/) | [TabQR.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/TabQR.zip) |
 | Asset Finder | Find, preview, and download images and backgrounds from a page. | [Source](./AssetFinder/) | [AssetFinder.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AssetFinder.zip) |
 | MetaLens | Inspect titles, descriptions, canonicals, headings, and other page SEO metadata. | [Source](./MetaLens/) | [MetaLens.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/MetaLens.zip) |
@@ -65,7 +63,7 @@ You can also clone the repository and load an individual extension folder direct
 
 ## Update
 
-Extract the new ZIP over the existing unpacked folder, then click **Reload** on the extension’s card in the browser’s Extensions page.
+Extract the new ZIP and copy the contents of its extension folder into your existing unpacked folder. Then click **Reload** on the extension’s card in the browser’s Extensions page.
 
 ---
 

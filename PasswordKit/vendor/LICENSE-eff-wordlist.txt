@@ -1,0 +1,5 @@
+EFF Large Wordlist for Passphrases
+Copyright (c) Electronic Frontier Foundation
+Licensed under Creative Commons Attribution 3.0 United States (CC BY 3.0 US)
+https://creativecommons.org/licenses/by/3.0/us/
+Source: https://www.eff.org/dice

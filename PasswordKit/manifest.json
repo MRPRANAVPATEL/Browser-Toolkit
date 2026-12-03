@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Password Kit",
-  "version": "1.1.0",
-  "description": "Generate a random password and create its bcrypt hash locally.",
+  "name": "Hashsmith",
+  "version": "2.0.0",
+  "description": "Generate strong passwords and passphrases, then bcrypt-hash and verify them locally.",
   "permissions": [
     "clipboardWrite",
     "storage"
@@ -11,11 +11,19 @@
     "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
   },
   "action": {
-    "default_title": "Password Kit",
+    "default_title": "Hashsmith",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Open Hashsmith"
     }
   },
   "icons": {

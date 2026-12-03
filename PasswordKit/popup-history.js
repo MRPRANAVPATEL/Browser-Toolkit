@@ -1,7 +1,7 @@
 import {historyKey} from './history.js'
 
 const byId = id => document.getElementById(id)
-const summary = byId('history-summary')
+const summary = byId('tab-history')
 const list = byId('history-list')
 const status = byId('history-status')
 const clear = byId('clear-history')
@@ -10,10 +10,19 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
 })
 const masked = '••••••••••••'
 const revealed = new Set()
+let saveEnabled = true
 
-export async function recordHistory(action, password) {
+export function setSaveEnabled(value) {
+  saveEnabled = value
+}
+
+export async function recordHistory(action, value) {
+  if (!saveEnabled && (action === 'generate' || action === 'copy')) return
+  const message = {type: 'history', action}
+  if (action === 'delete') message.id = value
+  else if (action !== 'clear') message.password = value
   try {
-    const response = await chrome.runtime.sendMessage({type: 'history', action, password})
+    const response = await chrome.runtime.sendMessage(message)
     if (!response?.ok) throw new Error('History update failed')
     status.textContent = ''
   } catch {
@@ -59,7 +68,11 @@ function entryRow(entry, onCopy) {
   copy.type = 'button'
   copy.setAttribute('aria-label', 'Copy saved password')
   copy.addEventListener('click', () => onCopy(entry.password))
-  actions.append(reveal, copy)
+  const remove = element('button', 'Delete', 'danger')
+  remove.type = 'button'
+  remove.setAttribute('aria-label', 'Delete saved password')
+  remove.addEventListener('click', () => recordHistory('delete', entry.id))
+  actions.append(reveal, copy, remove)
   row.append(meta, value, actions)
   return row
 }
@@ -67,10 +80,10 @@ function entryRow(entry, onCopy) {
 export function initializeHistory(onCopy) {
   function render(entries = []) {
     for (const id of revealed) if (!entries.some(entry => entry.id === id)) revealed.delete(id)
-    summary.textContent = entries.length ? 'Password history (' + entries.length + ')' : 'Password history'
+    summary.textContent = entries.length ? 'History (' + entries.length + ')' : 'History'
     list.replaceChildren(...entries.map(entry => entryRow(entry, onCopy)))
     clear.disabled = entries.length === 0
-    if (!entries.length) list.append(element('li', 'No saved passwords yet.', 'history-note'))
+    if (!entries.length) list.append(element('li', 'No saved passwords yet.', 'note'))
   }
 
   let receivedChange = false

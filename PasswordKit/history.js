@@ -1,8 +1,9 @@
 export const historyKey = 'passwordHistory'
 export const historyLimit = 50
 
-export function updateHistory(entries, {action, password}, now = Date.now()) {
+export function updateHistory(entries, {action, password, id}, now = Date.now()) {
   if (action === 'clear') return []
+  if (action === 'delete') return entries.filter(entry => entry.id !== id)
 
   const previous = entries.find(entry => entry.password === password)
   const record = {

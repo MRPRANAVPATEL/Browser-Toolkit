@@ -3,57 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Password Kit</title>
+  <title>Hashsmith</title>
   <link rel="stylesheet" href="popup.css">
   <script src="vendor/bcrypt.js" defer></script>
   <script src="popup.js" type="module"></script>
 </head>
 <body>
   <main>
-    <header><h1>Password Kit</h1></header>
-    <form id="options" autocomplete="off" novalidate>
+    <header class="top">
+      <img class="logo" src="icons/48.png" alt="" width="32" height="32">
+      <div class="brand">
+        <h1>Hashsmith</h1>
+        <p>Passwords and bcrypt hashes, made on your device</p>
+      </div>
+      <button id="theme" class="icon" type="button" title="Theme: auto" aria-label="Change theme"></button>
+    </header>
+
+    <section class="card" aria-label="Password">
       <div class="field-header">
         <label for="password">Plaintext password</label>
-        <button id="copy-password" class="primary" type="button">Copy password</button>
+        <div class="icon-row">
+          <button id="toggle-visibility" class="icon" type="button" title="Hide password" aria-label="Hide password" aria-pressed="false"></button>
+          <button id="regenerate" class="icon" type="button" title="Generate a new password" aria-label="Generate a new password"></button>
+        </div>
       </div>
       <textarea id="password" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status"></textarea>
-
-      <fieldset>
-        <legend>Customize</legend>
-        <div class="length">
-          <label for="length">Password length</label>
-          <input id="length" type="number" inputmode="numeric" min="10" max="72" value="12" step="1" required>
-        </div>
-        <div class="toggles">
-          <label><input id="uppercase" type="checkbox" checked> Capital letters</label>
-          <label><input id="use-symbols" type="checkbox" checked> Special characters</label>
-        </div>
-        <div class="symbols">
-          <label for="symbols">Allowed special characters</label>
-          <input id="symbols" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status">
-        </div>
-        <button class="generate" type="submit">Generate password</button>
-      </fieldset>
-    </form>
-    <button id="hash" class="primary" type="button">Hash with bcrypt</button>
-    <p id="status" role="status"></p>
-
-    <section id="hash-section" hidden aria-labelledby="hash-label">
-      <div class="field-header">
-        <label id="hash-label" for="hash-output">bcrypt hash</label>
-        <button id="copy-hash" type="button">Copy hash</button>
+      <div class="meter" aria-live="polite">
+        <div id="strength-bars" class="bars" data-level="0"><i></i><i></i><i></i><i></i><i></i></div>
+        <span id="strength-label" class="strength-label"></span>
       </div>
-      <textarea id="hash-output" rows="2" readonly spellcheck="false"></textarea>
+      <div class="split">
+        <button id="copy-password" class="primary" type="button">Copy password</button>
+        <button id="hash-quick" type="button">Hash it</button>
+      </div>
+      <p id="status" role="status"></p>
     </section>
-    <details id="history" class="history">
-      <summary id="history-summary">Password history</summary>
-      <div class="history-content">
-        <p class="history-note">Saved as plaintext in this browser profile.</p>
-        <p id="history-status" role="status"></p>
-        <ul id="history-list" aria-label="Saved passwords"></ul>
-        <button id="clear-history" type="button" disabled>Clear history</button>
+
+    <nav class="tabs" role="tablist" aria-label="Tools">
+      <button id="tab-options" role="tab" type="button" aria-selected="true" aria-controls="panel-options">Generate</button>
+      <button id="tab-hash" role="tab" type="button" aria-selected="false" aria-controls="panel-hash" tabindex="-1">Hash</button>
+      <button id="tab-verify" role="tab" type="button" aria-selected="false" aria-controls="panel-verify" tabindex="-1">Verify</button>
+      <button id="tab-history" role="tab" type="button" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
+    </nav>
+
+    <section id="panel-options" class="panel" role="tabpanel" aria-labelledby="tab-options">
+      <form id="options" autocomplete="off" novalidate>
+        <div class="seg" role="group" aria-label="Type">
+          <button id="mode-random" type="button" aria-pressed="true">Random</button>
+          <button id="mode-passphrase" type="button" aria-pressed="false">Passphrase</button>
+        </div>
+
+        <div id="random-options">
+          <div class="slider-row">
+            <label for="length">Length</label>
+            <input id="length-range" type="range" min="10" max="72" step="1" value="12" aria-label="Password length slider">
+            <input id="length" type="number" inputmode="numeric" min="10" max="72" value="12" step="1" required>
+          </div>
+          <div class="chips">
+            <label class="chip"><input id="lowercase" type="checkbox" checked><span>a–z</span></label>
+            <label class="chip"><input id="uppercase" type="checkbox" checked><span>A–Z</span></label>
+            <label class="chip"><input id="digits" type="checkbox" checked><span>0–9</span></label>
+            <label class="chip"><input id="use-symbols" type="checkbox" checked><span>!@#</span></label>
+          </div>
+          <div class="symbols">
+            <label for="symbols">Allowed special characters</label>
+            <input id="symbols" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status">
+          </div>
+          <label class="check"><input id="avoid-ambiguous" type="checkbox"> Avoid look-alike characters (0 O 1 l I)</label>
+        </div>
+
+        <div id="passphrase-options" hidden>
+          <div class="slider-row">
+            <label for="words">Words</label>
+            <input id="words-range" type="range" min="3" max="10" step="1" value="6" aria-label="Number of words slider">
+            <input id="words" type="number" inputmode="numeric" min="3" max="10" value="6" step="1">
+          </div>
+          <div class="inline">
+            <label for="separator">Separator</label>
+            <select id="separator">
+              <option value="-">Hyphen ( - )</option>
+              <option value=" ">Space</option>
+              <option value=".">Dot ( . )</option>
+              <option value="_">Underscore ( _ )</option>
+              <option value=",">Comma ( , )</option>
+              <option value="">None</option>
+            </select>
+          </div>
+          <label class="check"><input id="capitalize" type="checkbox"> Capitalize each word</label>
+          <label class="check"><input id="add-number" type="checkbox"> Add a number</label>
+          <p class="note">Words come from the EFF large wordlist (7,776 words, about 12.9 bits each).</p>
+        </div>
+
+        <button class="generate primary" type="submit">Generate password</button>
+      </form>
+    </section>
+
+    <section id="panel-hash" class="panel" role="tabpanel" aria-labelledby="tab-hash" hidden>
+      <div class="slider-row">
+        <label for="cost">bcrypt cost</label>
+        <input id="cost" type="range" min="8" max="14" step="1" value="12" aria-describedby="cost-note">
+        <output id="cost-value" for="cost">12</output>
       </div>
-    </details>
+      <p id="cost-note" class="note">Each +1 doubles the time. 12 is a solid default.</p>
+      <button id="hash" class="primary wide" type="button">Hash with bcrypt</button>
+      <div id="hash-section" hidden>
+        <div class="field-header">
+          <label id="hash-label" for="hash-output">bcrypt hash</label>
+          <button id="copy-hash" class="small" type="button">Copy hash</button>
+        </div>
+        <textarea id="hash-output" rows="3" readonly spellcheck="false"></textarea>
+        <p id="hash-meta" class="note"></p>
+      </div>
+    </section>
+
+    <section id="panel-verify" class="panel" role="tabpanel" aria-labelledby="tab-verify" hidden>
+      <div class="field-header">
+        <label for="verify-hash">bcrypt hash to check</label>
+        <button id="use-last-hash" class="small" type="button" disabled>Use last hash</button>
+      </div>
+      <textarea id="verify-hash" rows="3" spellcheck="false" autocomplete="off" placeholder="$2b$12$…"></textarea>
+      <button id="verify" class="primary wide" type="button">Check against the password above</button>
+      <p id="verify-result" class="result" role="status"></p>
+    </section>
+
+    <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <label class="check"><input id="save-history" type="checkbox" checked> Save generated and copied passwords</label>
+      <p class="note">The 50 most recent are kept as plaintext in this browser profile only.</p>
+      <p id="history-status" role="status"></p>
+      <ul id="history-list" aria-label="Saved passwords"></ul>
+      <button id="clear-history" class="small" type="button" disabled>Clear history</button>
+    </section>
   </main>
 </body>
 </html>

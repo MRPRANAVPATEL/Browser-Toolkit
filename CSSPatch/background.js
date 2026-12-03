@@ -8,13 +8,13 @@ chrome.action.onClicked.addListener(async ({id: tabId}) => {
       files: ['panel.js']
     })
   } catch {
-    message = 'CSS Patch can’t edit this tab. Open a regular webpage.'
+    message = 'StylePin can’t edit this tab. Open a regular webpage.'
   }
 
   try {
     await Promise.all([
       chrome.action.setBadgeText({tabId, text: message ? '!' : ''}),
-      chrome.action.setTitle({tabId, title: message || 'CSS Patch'})
+      chrome.action.setTitle({tabId, title: message || 'StylePin'})
     ])
   } catch {
     // The tab may have closed while the extension was opening.

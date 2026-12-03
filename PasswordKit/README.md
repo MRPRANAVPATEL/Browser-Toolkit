@@ -1,40 +1,50 @@
-# Password Kit
+# Hashsmith
 
-Password generator and bcrypt hasher for Microsoft Edge and Brave.
+Generate strong passwords and passphrases, then bcrypt-hash and verify them,
+entirely on your device. A Manifest V3 extension for Microsoft Edge and Brave
+(any Chromium browser). It makes no network requests (`connect-src 'none'`).
 
 ## Install
 
 1. Extract the ZIP and keep the extracted folder.
 2. Open `edge://extensions` in Edge or `brave://extensions` in Brave.
 3. Enable **Developer mode**, then choose **Load unpacked**.
-4. Select the extracted `PasswordKit` folder that contains `manifest.json`.
+4. Select the `Hashsmith` folder that contains `manifest.json`.
+5. Shortcut: **Alt+Shift+K** (change it at `edge://extensions/shortcuts` or
+   `brave://extensions/shortcuts`).
 
 ## Use
 
-Open **Password Kit** to get a random plaintext password. The generator
-defaults to 12 characters. Lowercase letters and digits are always included.
-Use the checkboxes to include uppercase letters and symbols, and edit
-**Allowed special characters** to restrict the symbol pool. Click
-**Generate password** after changing the settings.
+The password card at the top is always visible. Generate one, or type or paste
+your own. A strength meter shows an entropy estimate. Typed passwords are scored
+as if their characters were random, so treat it as a guide.
 
-Copy the suggestion, or type or paste a different password in the top
-field. **Hash with bcrypt** produces a salted `$2b$` hash at cost 12.
-**Copy hash** copies the resulting string in full. bcrypt inputs above
-72 UTF-8 bytes are rejected to prevent silent truncation.
+- **Generate**
+  - *Random*: length 10–72 (slider or number), toggles for a–z, A–Z, 0–9 and
+    special characters, an editable list of allowed special characters, and
+    "avoid look-alike characters" (0 O 1 l I). Every selected type appears in
+    the result.
+  - *Passphrase*: 3–10 words from the EFF large wordlist, with a separator,
+    optional capitals and an optional number.
+- **Hash**: salted `$2b$` bcrypt hash, cost 8–14 (default 12). The result shows
+  how long it took. **Hash it** on the card jumps straight here. Inputs above
+  72 UTF-8 bytes are rejected so bcrypt never silently truncates.
+- **Verify**: paste a bcrypt hash and check whether the password above produces
+  it. **Use last hash** fills in the one you just made.
+- **History**: the 50 most recent distinct generated or copied passwords stay in
+  this browser profile (plaintext, never synced, no hashes). Entries start
+  masked; show, copy or delete each one, clear everything, or switch saving off
+  with **Save generated and copied passwords**.
 
-The extension uses Web Crypto for generation and a bundled copy of
-bcrypt.js 3.0.3 for hashing. It makes no network requests. The bcrypt.js license is included in
-`vendor/LICENSE-bcryptjs`.
+Your generator settings, theme (auto / light / dark) and cost are remembered.
+The eye button hides the password field while you work.
 
-## Password history
+## Credits
 
-The 50 most recent distinct generated or copied plaintext passwords are
-kept in this browser profile, including across restarts. A password is
-marked **Copied** after it is copied from the popup. History entries start
-masked. Open **Password history** to show, copy, or clear them. History is
-stored as plaintext and does not sync or retain hashes.
+bcrypt.js 3.0.3 (`vendor/LICENSE-bcryptjs`). Passphrase words: EFF Large Wordlist,
+CC BY 3.0 US (`vendor/LICENSE-eff-wordlist.txt`).
 
 ## Update
 
-Replace the existing unpacked folder contents with the new release and click
-**Reload** on the Password Kit card in the browser’s extensions manager.
+Replace the existing unpacked folder contents with this release and click
+**Reload** on the extension card in the browser's extensions manager.
