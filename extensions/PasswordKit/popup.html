@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Kit</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="vendor/bcrypt.js" defer></script>
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Password Kit</h1></header>
+    <form id="options" autocomplete="off" novalidate>
+      <div class="field-header">
+        <label for="password">Plaintext password</label>
+        <button id="copy-password" class="primary" type="button">Copy password</button>
+      </div>
+      <textarea id="password" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status"></textarea>
+
+      <fieldset>
+        <legend>Customize</legend>
+        <div class="length">
+          <label for="length">Password length</label>
+          <input id="length" type="number" inputmode="numeric" min="10" max="72" value="12" step="1" required>
+        </div>
+        <div class="toggles">
+          <label><input id="uppercase" type="checkbox" checked> Capital letters</label>
+          <label><input id="use-symbols" type="checkbox" checked> Special characters</label>
+        </div>
+        <div class="symbols">
+          <label for="symbols">Allowed special characters</label>
+          <input id="symbols" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status">
+        </div>
+        <button class="generate" type="submit">Generate password</button>
+      </fieldset>
+    </form>
+    <button id="hash" class="primary" type="button">Hash with bcrypt</button>
+    <p id="status" role="status"></p>
+
+    <section id="hash-section" hidden aria-labelledby="hash-label">
+      <div class="field-header">
+        <label id="hash-label" for="hash-output">bcrypt hash</label>
+        <button id="copy-hash" type="button">Copy hash</button>
+      </div>
+      <textarea id="hash-output" rows="2" readonly spellcheck="false"></textarea>
+    </section>
+    <details id="history" class="history">
+      <summary id="history-summary">Password history</summary>
+      <div class="history-content">
+        <p class="history-note">Saved as plaintext in this browser profile.</p>
+        <p id="history-status" role="status"></p>
+        <ul id="history-list" aria-label="Saved passwords"></ul>
+        <button id="clear-history" type="button" disabled>Clear history</button>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

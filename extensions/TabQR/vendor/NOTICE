@@ -1,0 +1,4 @@
+The QRCode directory contains the Kazuhiko Arase QR encoder from
+qrcode-terminal. The upstream MIT notice is included in QRCode/index.js.
+The qrcode-terminal package's Apache 2.0 license is also included.
+Changes for Tab QR include ES module imports and explicit UTF-8 ECI encoding.

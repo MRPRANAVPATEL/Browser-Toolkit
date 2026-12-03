@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS Checker</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DNS Checker</h1>
+      <button id="use-tab" class="quiet" type="button">Use current tab</button>
+    </header>
+    <form id="lookup-form" novalidate>
+      <label for="domain">Domain or URL</label>
+      <input id="domain" type="text" placeholder="example.com or www.example.com" autocomplete="off"
+        spellcheck="false" autocapitalize="off" required aria-describedby="lookup-status">
+      <div class="filters">
+        <label>Records
+          <select id="type">
+            <option value="all">All types</option>
+          </select>
+        </label>
+        <label>Resolver
+          <select id="resolver">
+            <option value="cloudflare">Cloudflare</option>
+            <option value="google">Google</option>
+            <option value="both">Compare both</option>
+          </select>
+        </label>
+        <button type="submit" class="primary">Check DNS</button>
+      </div>
+    </form>
+
+    <p id="lookup-status" role="status"></p>
+    <section id="results-section" hidden aria-labelledby="result-domain">
+      <div class="result-header">
+        <h2 id="result-domain"></h2>
+        <button id="copy" type="button" disabled>Copy results</button>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+</body>
+</html>

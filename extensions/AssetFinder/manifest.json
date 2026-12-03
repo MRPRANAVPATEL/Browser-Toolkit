@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Asset Finder",
+  "version": "1.0.0",
+  "description": "Find, filter, preview and download images from the current page.",
+  "permissions": ["activeTab", "scripting", "downloads", "clipboardWrite"],
+  "background": {"service_worker": "downloads.js"},
+  "action": {
+    "default_title": "Asset Finder",
+    "default_popup": "popup.html",
+    "default_icon": {"16": "icons/16.png", "32": "icons/32.png"}
+  },
+  "icons": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"}
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab QR</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Tab QR</h1>
+      <button type="button" id="close" class="close" aria-label="Close popup">×</button>
+    </header>
+    <div class="preview">
+      <canvas id="qr" role="img" aria-label="Generated QR code" hidden></canvas>
+      <p id="placeholder">Enter a link or text to generate a QR code.</p>
+    </div>
+    <div class="field-header">
+      <label for="content">Link or text</label>
+      <button type="button" id="current" class="text-button" disabled>Use current tab</button>
+    </div>
+    <textarea id="content" rows="1" placeholder="Paste a link or type anything" spellcheck="false" aria-describedby="status"></textarea>
+    <p id="status" role="status"></p>
+    <div class="actions">
+      <button type="button" id="copy" disabled>Copy</button>
+      <button type="button" id="download" class="primary" disabled>Download</button>
+    </div>
+  </main>
+</body>
+</html>
