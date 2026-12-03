@@ -24,26 +24,40 @@ A collection of browser extensions built for everyday browsing and web developme
 
 ### StylePin
 
-StylePin upgrades CSS Patch with a box-model overlay, edits across multiple
-elements, and a Before / After preview. Pick an element, edit its CSS live,
-then copy the patch into your stylesheet.
+StylePin upgrades CSS Patch with a redesigned editor for inspecting elements and
+previewing CSS changes directly on the page. Click the toolbar icon to start
+picking, or use **Alt+Shift+P**.
 
-[**Download StylePin**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) · [View source](./CSSPatch/)
+- **Visual element picker.** See margin, padding, and content in different colors, with the element name and dimensions in the overlay. Press **Esc** to cancel picking.
+- **Quick CSS controls.** Adjust typography, backgrounds, borders, sizing, layout, spacing, shadows, and stacking order. Use color pickers and press **↑** or **↓** to nudge numeric values. Hold **Shift** for ×10 or **Alt** for ×0.1.
+- **Live CSS editor.** Type a declaration into the generated rule or add complete rules. Toggle **Before / After** to compare the preview with the original page.
+- **One patch across multiple elements.** Keep changes as you select another element. This is enabled by default and can be turned off. Use **Reset** to clear the preview.
+- **Element navigation and export.** Move to the parent, first child, or siblings. Choose a short selector or full DOM path, then copy the selector, raw CSS, or CSS wrapped in a `<style>` tag.
+- **Flexible panel.** Drag, dock left or right, or collapse it. Choose light, dark, or automatic theme. A toolbar badge indicates restricted tabs.
+
+[**Download StylePin**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/StylePin.zip) · [View source](./StylePin/)
 
 ### Hashsmith
 
-Hashsmith generates customizable passwords and passphrases, then creates or
-verifies bcrypt hashes locally. You can turn off password history or clear it
-from the popup. Saved history stays in this browser profile as plaintext.
+Hashsmith generates passwords and passphrases and creates or verifies bcrypt hashes
+locally. Open it from the toolbar or use **Alt+Shift+K**.
 
-[**Download Hashsmith**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) · [View source](./PasswordKit/)
+- **Password generator.** Start at 12 characters and adjust the length from 10 to 72. Choose lowercase, uppercase, digits, and symbols separately, edit the symbol list, and optionally exclude look-alike characters.
+- **Passphrases.** Generate 3–10 words from the EFF Large Wordlist. Choose a separator and optionally capitalize the words or add a number.
+- **Strength estimate.** See an estimated strength rating. Estimates for typed passwords assume random characters.
+- **bcrypt hashing.** Choose cost 8–14, with 12 as the default. See how long the hash took and copy the result. Inputs over 72 UTF-8 bytes are rejected.
+- **bcrypt verification.** Compare the current password with a pasted hash or reuse the last hash you generated.
+- **Local history and settings.** Revisit the last 50 distinct generated or copied passwords. Entries start masked and can be shown, copied, or deleted individually. You can clear history or pause saving. Saved history is plaintext in your browser profile.
+- **Popup controls.** Copy the password, hide or reveal it with the eye button, and choose light, dark, or automatic theme. Generator settings are remembered.
+
+[**Download Hashsmith**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Hashsmith.zip) · [View source](./Hashsmith/)
 
 ## Extensions
 
 | Extension | What it does | Source | Download |
 | --- | --- | --- | --- |
-| StylePin (CSS Patch) | Inspect the box model, preview CSS changes across elements, and copy the patch. | [Source](./CSSPatch/) | [CSSPatch.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/CSSPatch.zip) |
-| Hashsmith (Password Kit) | Generate passwords and passphrases, then create or verify bcrypt hashes locally. | [Source](./PasswordKit/) | [PasswordKit.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/PasswordKit.zip) |
+| StylePin | Inspect the box model, preview CSS changes across elements, and copy the patch. | [Source](./StylePin/) | [StylePin.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/StylePin.zip) |
+| Hashsmith | Generate passwords and passphrases, then create or verify bcrypt hashes locally. | [Source](./Hashsmith/) | [Hashsmith.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Hashsmith.zip) |
 | Tab QR | Create a QR code for the current tab or text you paste. | [Source](./TabQR/) | [TabQR.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/TabQR.zip) |
 | Asset Finder | Find, preview, and download images and backgrounds from a page. | [Source](./AssetFinder/) | [AssetFinder.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AssetFinder.zip) |
 | MetaLens | Inspect titles, descriptions, canonicals, headings, and other page SEO metadata. | [Source](./MetaLens/) | [MetaLens.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/MetaLens.zip) |
