@@ -17,12 +17,32 @@
     const raw = clean(node.getAttribute('href'))
     return {raw, url: resolve(raw)}
   })
+  const alternates = Array.from(head.querySelectorAll('link[rel~="alternate" i][hreflang]'), node => ({
+    language: clean(node.getAttribute('hreflang')),
+    rawUrl: clean(node.getAttribute('href')),
+    url: resolve(clean(node.getAttribute('href')))
+  }))
+  const links = new Map()
+  for (const node of document.querySelectorAll('a[href]')) {
+    const url = resolve(node.getAttribute('href'))
+    if (!url) continue
+    const parsed = new URL(url)
+    if (parsed.username || parsed.password) continue
+    const nofollow = (node.getAttribute('rel') || '').toLowerCase().split(/\s+/).includes('nofollow')
+    const label = clean(node.textContent || node.getAttribute('aria-label')).slice(0, 120)
+    const entry = links.get(url)
+    if (entry) {
+      entry.nofollow ||= nofollow
+    } else if (links.size < 500) {
+      links.set(url, {url, label, nofollow})
+    }
+  }
   const allHeadings = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6'))
   const headings = allHeadings.slice(0, 250).map((node, index) => ({
     index, level: Number(node.localName[1]), text: clean(node.textContent).slice(0, 250)
   }))
   const images = {total: 0, missing: 0, empty: 0, examples: []}
-  for (const img of document.images) {
+  for (const img of document.querySelectorAll('img')) {
     images.total++
     const alt = img.getAttribute('alt')
     if (alt === null) {
@@ -78,6 +98,9 @@
     robots: meta.filter(tag => /^(robots|googlebot|googlebot-news|bingbot)$/.test(tag.key)),
     headings, headingTotal: allHeadings.length,
     h1Total: allHeadings.filter(node => node.localName === 'h1').length,
+    language: clean(document.documentElement.lang),
+    alternates,
+    links: Array.from(links.values()),
     images, schema, openGraph, xCard
   }
 })()

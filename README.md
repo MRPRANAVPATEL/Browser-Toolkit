@@ -16,7 +16,7 @@
 
 **Thoughtfully built by Pranav Patel to make everyday browsing and web development easier.**
 
-A collection of browser extensions built for everyday browsing and web development. Includes tools for live CSS editing, SEO inspection, asset discovery, DNS lookups, QR codes, and password generation with bcrypt hashing. Each extension includes source code and a downloadable ZIP.
+A collection of browser extensions built for everyday browsing and web development. Includes tools for live CSS editing, SEO and tracking tag audits, asset discovery, DNS lookups, QR codes, and password generation with bcrypt hashing. Each extension includes source code and a downloadable ZIP.
 
 > Built for personal use and web development practice. Install and use these extensions at your own discretion.
 
@@ -60,7 +60,7 @@ locally. Open it from the toolbar or use **Alt+Shift+K**.
 | Hashsmith | Generate passwords and passphrases, then create or verify bcrypt hashes locally. | [Source](./Hashsmith/) | [Hashsmith.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Hashsmith.zip) |
 | Tab QR | Create a QR code for the current tab or text you paste. | [Source](./TabQR/) | [TabQR.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/TabQR.zip) |
 | Asset Finder | Find, preview, and download images and backgrounds from a page. | [Source](./AssetFinder/) | [AssetFinder.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AssetFinder.zip) |
-| MetaLens | Inspect titles, descriptions, canonicals, headings, and other page SEO metadata. | [Source](./MetaLens/) | [MetaLens.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/MetaLens.zip) |
+| Metapulse | Inspect SEO metadata and indexing, check links, detect tracking tags and events, and export audit reports. | [Source](./Metapulse/) | [Metapulse.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Metapulse.zip) |
 | DNS Checker | Look up DNS records and compare answers from Cloudflare and Google. | [Source](./DNSChecker/) | [DNSChecker.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/DNSChecker.zip) |
 
 ## Install

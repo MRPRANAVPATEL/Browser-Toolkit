@@ -1,0 +1,106 @@
+:root {
+  width: 460px;
+  color-scheme: light;
+  --bg: #f7f7fc;
+  --panel: #fff;
+  --group: #eeedf8;
+  --border: #dddced;
+  --text: #24233a;
+  --sub: #56566b;
+  --accent: #5144c4;
+  --strong: #493abc;
+  --focus: #6156d1;
+  --soft: #eeebff;
+  --warning: #715217;
+  --notice: #fff6e0;
+  --notice-border: #e6cf99;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171823;
+  --panel: #202233;
+  --group: #303247;
+  --border: #393c54;
+  --text: #f0effb;
+  --sub: #bbbcd1;
+  --accent: #b4aaff;
+  --strong: #6354de;
+  --focus: #b4aaff;
+  --soft: #332b57;
+  --warning: #f3d9a3;
+  --notice: #3b3127;
+  --notice-border: #665033;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+    --bg: #171823; --panel: #202233; --group: #303247; --border: #393c54;
+    --text: #f0effb; --sub: #bbbcd1; --accent: #b4aaff; --strong: #6354de;
+    --focus: #b4aaff; --soft: #332b57; --warning: #f3d9a3; --notice: #3b3127; --notice-border: #665033;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { padding: 13px; }
+.top, .tabs, .pair, .export {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.logo { flex: none; border-radius: 10px; }
+.title { flex: 1; min-width: 0; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: 18px; }
+h2, h3 { font-size: 13px; margin: 0 0 5px; }
+#site, #status, .muted, .small { color: var(--sub); font-size: 11px; }
+#status:not(:empty) { margin-top: 8px; }
+#link-progress:not(:empty) { margin-top: 5px; }
+button, select {
+  min-height: 29px;
+  padding: 3px 7px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+}
+button { cursor: pointer; }
+button:hover:enabled { background: var(--soft); }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tabs { margin: 10px 0 6px; padding: 4px; background: var(--group); border-radius: 9px; }
+.tab { flex: 1; background: transparent; border-color: transparent; font-weight: 600; }
+.tab[aria-pressed="true"] { background: var(--panel); color: var(--accent); border-color: var(--border); }
+.pane { max-height: 381px; overflow: auto; margin-inline: -4px; padding: 3px 4px; scrollbar-gutter: stable; }
+.card, details { border: 1px solid var(--border); border-radius: 9px; background: var(--panel); margin-bottom: 6px; }
+.card { padding: 8px 9px; }
+.card p + p, .details-body p + p { margin-top: 3px; }
+details > summary { cursor: pointer; font-weight: 650; padding: 7px 9px; }
+.details-body { padding: 0 9px 8px; }
+.pair { justify-content: space-between; margin-bottom: 3px; flex-wrap: wrap; }
+.pair h2 { margin: 0; }
+.small { min-height: 23px; padding: 1px 5px; }
+.preview-title { color: var(--accent); font-size: 15px; font-weight: 650; }
+.preview-label { color: var(--sub); font-size: 11px; }
+.marks { color: var(--warning); background: var(--notice); border-color: var(--notice-border); }
+ul { padding: 0 0 0 17px; margin: 4px 0 0; }
+li { overflow-wrap: anywhere; margin-bottom: 3px; }
+.heading { display: block; width: 100%; margin: 3px 0; text-align: left; overflow-wrap: anywhere; }
+.social-card, .audit-row { border: 1px solid var(--border); border-radius: 6px; margin: 5px 0; padding: 6px; }
+.social-card img { display: block; width: 100%; max-height: 110px; object-fit: contain; margin-bottom: 4px; }
+.action { margin: 5px 3px 2px 0; }
+.pixel-tip { margin: 0 0 7px; }
+.export { flex-wrap: wrap; justify-content: flex-end; padding-top: 6px; }
+.primary { color: #fff; background: var(--strong); border-color: var(--strong); font-weight: 600; }
+.primary:hover:enabled { background: #4233aa; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 485px) { main { padding: 12px; } }
+@media (max-width: 400px) { .top { flex-wrap: wrap; } .tabs { gap: 3px; } }
+@media (max-width: 330px) { main { padding: 8px; } .tab { padding-inline: 4px; } }
+@media (max-width: 260px) { .tabs { flex-wrap: wrap; } .tab { flex: 1 1 100%; } }
+@media (max-height: 480px) { .pane { max-height: 52vh; } }

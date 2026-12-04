@@ -47,3 +47,43 @@ export function report(page, notes) {
     ...(notes.length ? ['Findings', ...notes.map(note => '- ' + note)] : ['No findings from these checks.'])
   ].join('\n')
 }
+
+export const titleGuide = 60
+export const descriptionGuide = 160
+
+export function languageFindings(page) {
+  const notes = []
+  function valid(language) {
+    try { return Intl.getCanonicalLocales(language).length > 0 } catch { return false }
+  }
+  if (!page.language) notes.push('The HTML lang attribute is missing.')
+  else if (!valid(page.language)) notes.push('The HTML lang value is invalid.')
+  const seen = new Set()
+  for (const {language, url, rawUrl} of page.alternates) {
+    const code = language.toLowerCase()
+    if (code !== 'x-default' && !valid(language)) {
+      notes.push('Invalid or empty hreflang: ' + (language || '(empty)') + '.')
+    }
+    if (seen.has(code)) notes.push('Duplicate hreflang: ' + (language || '(empty)') + '.')
+    seen.add(code)
+    if (!url) notes.push('No valid alternate URL for ' + (language || '(empty)') + '.')
+    else if (!/^https?:\/\//i.test(rawUrl)) notes.push('Use an absolute URL for hreflang ' + (language || '(empty)') + '.')
+  }
+  return notes
+}
+
+export function getFindings(page, network, linkAudit) {
+  const notes = [...analyze(page), ...languageFindings(page)]
+  if (page.titles.some(title => Array.from(title).length > titleGuide)) {
+    notes.push('Title exceeds the 60-character preview guide.')
+  }
+  if (page.descriptions.some(text => Array.from(text).length > descriptionGuide)) {
+    notes.push('Meta description exceeds the 160-character preview guide.')
+  }
+  if (network?.header?.xRobots && /(?:^|[\s,])(?:noindex|none)(?=$|[\s,])/i.test(network.header.xRobots)) {
+    notes.push('The X-Robots-Tag re-check found an indexing restriction.')
+  }
+  const errors = (linkAudit?.results || []).filter(item => item.result === 'HTTP error').length
+  if (errors) notes.push(errors + ' checked link(s) returned an HTTP error.')
+  return notes
+}
