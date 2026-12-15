@@ -57,9 +57,9 @@ locally. Open it from the toolbar or use **Alt+Shift+K**.
 AuthVault generates time-based 2FA codes offline and stores your accounts in an
 encrypted vault. Open it from the toolbar or use **Alt+Shift+A**.
 
-- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR code, or import an export from Google Authenticator.
+- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR code, or import an export from Google Authenticator. Import an encrypted `.json` backup from **Settings**, or paste the `otpauth://` links from a `.txt` file into **Add account**.
 - **Copy or fill codes.** See when a code expires, click to copy it, or use **Fill** to enter it on the current page.
-- **Find accounts quickly.** Search, rename accounts, and pin favorites to the top.
+- **Find and order accounts.** Search or rename accounts, and use the star to pin favorites to the top. Accounts are sorted alphabetically within the pinned and unpinned groups.
 - **Lock and back up your vault.** Set a master password and choose when the vault locks automatically. Export an encrypted backup to restore or merge accounts later.
 
 [**Download AuthVault**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AuthVault.zip) · [View source](./AuthVault/)
