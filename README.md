@@ -22,6 +22,19 @@ A collection of browser extensions built for everyday browsing and web developme
 
 ## Featured extensions
 
+### AuthVault
+
+AuthVault generates time-based 2FA codes offline and stores your accounts in an
+encrypted vault. Open it from the browser toolbar.
+
+- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR code, or import an export from Google Authenticator. To add an account from a QR code displayed on the current page, open **Add account** and select **Scan the QR code on this tab**. Review the details and save the account. Import an encrypted `.json` backup from **Settings**, or paste the `otpauth://` links from a `.txt` file into **Add account**.
+- **Copy or fill codes.** See when a code expires, click to copy it, or click **Fill** beside an account to insert its current 2FA code into the verification field on the open page.
+- **Pin accounts to the top.** Click the star beside an account to move it to the top group. Click the star again to return it to the main list. AuthVault sorts both groups alphabetically.
+- **Find and rename accounts.** Search the list or edit an account’s name.
+- **Lock and back up your vault.** Set a master password and choose when the vault locks automatically. Export an encrypted backup to restore or merge accounts later.
+
+[**Download AuthVault**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AuthVault.zip) · [View source](./AuthVault/)
+
 ### StylePin
 
 StylePin upgrades CSS Patch with a redesigned editor for inspecting elements and
@@ -51,18 +64,6 @@ locally. Open it from the toolbar or use **Alt+Shift+K**.
 - **Popup controls.** Copy the password, hide or reveal it with the eye button, and choose light, dark, or automatic theme. Generator settings are remembered.
 
 [**Download Hashsmith**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Hashsmith.zip) · [View source](./Hashsmith/)
-
-### AuthVault
-
-AuthVault generates time-based 2FA codes offline and stores your accounts in an
-encrypted vault. Open it from the browser toolbar.
-
-- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR code, or import an export from Google Authenticator. To add an account from a QR code displayed on the current page, open **Add account** and select **Scan the QR code on this tab**. Review the details and save the account. Import an encrypted `.json` backup from **Settings**, or paste the `otpauth://` links from a `.txt` file into **Add account**.
-- **Copy or fill codes.** See when a code expires, click to copy it, or click **Fill** beside an account to insert its current 2FA code into the verification field on the open page.
-- **Find and order accounts.** Search or rename accounts, and use the star to pin favorites to the top. Accounts are sorted alphabetically within the pinned and unpinned groups.
-- **Lock and back up your vault.** Set a master password and choose when the vault locks automatically. Export an encrypted backup to restore or merge accounts later.
-
-[**Download AuthVault**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AuthVault.zip) · [View source](./AuthVault/)
 
 ## Extensions
 
