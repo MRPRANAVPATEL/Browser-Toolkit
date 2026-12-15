@@ -27,9 +27,10 @@ A collection of browser extensions built for everyday browsing and web developme
 AuthVault generates time-based 2FA codes offline and stores your accounts in an
 encrypted vault. Open it from the browser toolbar.
 
-- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR code, or import an export from Google Authenticator. To add an account from a QR code displayed on the current page, open **Add account** and select **Scan the QR code on this tab**. Review the details and save the account. Import an encrypted `.json` backup from **Settings**, or paste the `otpauth://` links from a `.txt` file into **Add account**.
+- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR image, or import accounts from Google Authenticator. To add an account from a QR code on the current page, open **Add account** and select **Scan the QR code on this tab**. Review the details and save the account.
+- **Import `.json` and `.txt` files.** In **Settings**, choose **Import from a backup** to restore an encrypted backup or import accounts from a supported plain JSON export or a text file of setup links.
 - **Copy or fill codes.** See when a code expires, click to copy it, or click **Fill** beside an account to insert its current 2FA code into the verification field on the open page.
-- **Pin accounts to the top.** Click the star beside an account to move it to the top group. Click the star again to return it to the main list. AuthVault sorts both groups alphabetically.
+- **Rearrange and pin accounts.** Open **Settings → Arrange accounts** and drag accounts or use the arrows to change their order. Use the star to pin up to three accounts at the top. Switch between **My order** and **A to Z** in **Settings**.
 - **Find and rename accounts.** Search the list or edit an account’s name.
 - **Lock and back up your vault.** Set a master password and choose when the vault locks automatically. Export an encrypted backup to restore or merge accounts later.
 

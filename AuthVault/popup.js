@@ -8,6 +8,7 @@ import {
 } from './vault.js';
 import { dataUrlToBlob, decodeBlob } from './qr.js';
 import { fillOtp } from './fill.js';
+import { parseBackupText } from './backupfile.js';
 
 /* ================= helpers ================= */
 
@@ -82,7 +83,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 const LOCK_CHOICES = [0, 1, 5, 15, 60, -1];
 const DEFAULTS = {
-  lockMinutes: 15, group: true, hide: false, lastBackup: 0, bannerDismissed: false,
+  sort: 'name', lockMinutes: 15, group: true, hide: false, lastBackup: 0, bannerDismissed: false,
   askRemove: true, askExport: true   // ask for the master password before deleting / exporting
 };
 let settings = { ...DEFAULTS };
@@ -90,6 +91,7 @@ let settings = { ...DEFAULTS };
 function sanitizeSettings(raw) {
   const s = raw && typeof raw === 'object' ? raw : {};
   return {
+    sort: s.sort === 'custom' ? 'custom' : 'name',
     lockMinutes: LOCK_CHOICES.includes(s.lockMinutes) ? s.lockMinutes : DEFAULTS.lockMinutes,
     group: typeof s.group === 'boolean' ? s.group : DEFAULTS.group,
     hide: s.hide === true,
@@ -124,7 +126,7 @@ let importItems = [];
 let deviceMode = false;     // true = unlock without a password (key kept on this device)
 
 const readVault = async () => (await local.get('vault')).vault;
-const VIEWS = ['gate', 'list', 'add', 'edit', 'settings'];
+const VIEWS = ['gate', 'list', 'add', 'edit', 'settings', 'arrange'];
 let currentView = 'gate';
 
 function show(name) {
@@ -289,29 +291,41 @@ $('gate-form').addEventListener('submit', async event => {
     await persistSession();
     resetIdle();
     showList();
+    if (pendingPlain) {
+      const plain = pendingPlain; pendingPlain = null;
+      showAdd();
+      showImport(plain.accounts, plain);
+    }
   } catch (error) {
     setMsg('gate-msg', error.message);
   } finally { $('gate-fields').disabled = false; }
 });
 
 $('restore-btn').addEventListener('click', () => $('restore').click());
+let pendingPlain = null;   // plain accounts from a file, to offer for import right after the vault is created
 $('restore').addEventListener('change', async () => {
   const file = $('restore').files[0];
   $('restore').value = '';
   if (!file) return;
   try {
-    if (file.size > 2_100_000) throw new Error('too large');
-    const value = JSON.parse(await file.text());
-    readEnvelope(value);
-    pendingBackup = value;
+    if (file.size > 2_100_000) throw new Error('That file is too large to be a backup.');
+    const parsed = parseBackupText(await file.text());
+    if (parsed.kind === 'envelope') {
+      pendingBackup = parsed.value; pendingPlain = null;
+      showGate();
+    } else {
+      pendingBackup = null; pendingPlain = parsed;
+      showGate();
+      const n = parsed.accounts.length;
+      setMsg('gate-msg', `Found ${n} account${n === 1 ? '' : 's'} in that file. Choose a master password and you can pick which to import.`, true);
+    }
+  } catch (error) {
+    pendingBackup = null; pendingPlain = null;
     showGate();
-  } catch {
-    pendingBackup = null;
-    showGate();
-    setMsg('gate-msg', 'That is not a valid AuthVault, Totem or Authenticator Vault backup file.');
+    setMsg('gate-msg', error.message || 'That is not a backup file AuthVault can read.');
   }
 });
-$('cancel-restore').addEventListener('click', () => { pendingBackup = null; showGate(); });
+$('cancel-restore').addEventListener('click', () => { pendingBackup = null; pendingPlain = null; showGate(); });
 
 $('forgot').addEventListener('click', () => {
   $('forgot-panel').hidden = false;
@@ -376,15 +390,21 @@ chrome.storage.onChanged.addListener((changes, area) => {
     vaultEnv = next;
     active.accounts = accounts;
     if (currentView === 'list') renderList();
+    else if (currentView === 'arrange') renderArrange();
   }).catch(() => {});
 });
 
 /* ================= account list ================= */
 
+const MAX_PINS = 3;
+const pinnedCount = items => items.filter(a => a.pinned).length;
+
+// Pinned accounts first. After that: your own order (the order they are stored in) or A to Z.
 const sortedAccounts = () => [...session.accounts].sort((a, b) =>
   (Number(b.pinned) - Number(a.pinned)) ||
-  displayName(a).localeCompare(displayName(b), undefined, { sensitivity: 'base' }) ||
-  a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }));
+  (settings.sort === 'custom' ? 0 :
+    displayName(a).localeCompare(displayName(b), undefined, { sensitivity: 'base' }) ||
+    a.label.localeCompare(b.label, undefined, { sensitivity: 'base' })));
 
 function showList() {
   show('list');
@@ -516,8 +536,14 @@ async function copyRow(row) {
 
 async function togglePin(account) {
   try {
-    await mutate(items => items.map(item => item.id === account.id ? { ...item, pinned: !item.pinned } : item));
-    renderList();
+    await mutate(items => {
+      const current = items.find(item => item.id === account.id);
+      if (current && !current.pinned && pinnedCount(items) >= MAX_PINS) {
+        throw new Error(`You can pin up to ${MAX_PINS} accounts. Unpin one first.`);
+      }
+      return items.map(item => item.id === account.id ? { ...item, pinned: !item.pinned } : item);
+    });
+    if (currentView === 'arrange') renderArrange(); else renderList();
   } catch (error) { toast(error.message, true); }
 }
 
@@ -568,6 +594,110 @@ if (IS_TAB) $('btn-tab').hidden = true;
 for (const button of document.querySelectorAll('[data-back]')) {
   button.addEventListener('click', () => { if (session) showList(); });
 }
+
+/* ================= arrange accounts ================= */
+
+let dragId = null;
+
+function showArrange() {
+  show('arrange');
+  renderArrange();
+}
+
+function renderArrange(focus = null) {
+  const list = sortedAccounts();
+  const pins = pinnedCount(list);
+  $('arrange-pins').textContent = `Pinned ${pins} of ${MAX_PINS}`;
+  $('arrange-pin-hint').textContent = pins >= MAX_PINS ? 'Unpin one to pin another' : 'Tap the star to pin';
+  const nodes = [];
+  list.forEach((account, i) => {
+    const prev = list[i - 1], next = list[i + 1];
+    if (i === 0 && account.pinned) nodes.push(h('div', { class: 'arrange-h' }, 'Pinned'));
+    if (prev && prev.pinned && !account.pinned) nodes.push(h('div', { class: 'arrange-h' }, 'Everything else'));
+    const up = iconButton('up', 'Move up', () => moveBy(account.id, -1));
+    const down = iconButton('down', 'Move down', () => moveBy(account.id, 1));
+    up.disabled = !prev || prev.pinned !== account.pinned;
+    down.disabled = !next || next.pinned !== account.pinned;
+    up.dataset.dir = 'up'; down.dataset.dir = 'down';
+    const row = h('div', { class: 'arow', 'data-id': account.id, draggable: 'true' },
+      h('span', { class: 'grip', 'aria-hidden': 'true' }, icon('grip')),
+      h('div', { class: 'who' },
+        h('span', { class: 'issuer' }, displayName(account)),
+        account.issuer && account.label ? h('span', { class: 'label' }, account.label) : null),
+      iconButton('star', account.pinned ? 'Unpin' : 'Pin to top', () => togglePin(account), account.pinned ? 'on' : ''),
+      up, down);
+    row.addEventListener('dragstart', event => {
+      dragId = account.id;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', account.id);
+      row.classList.add('dragging');
+    });
+    row.addEventListener('dragend', () => { dragId = null; clearDropMarks(); row.classList.remove('dragging'); });
+    row.addEventListener('dragover', event => {
+      const dragged = dragId && session.accounts.find(a => a.id === dragId);
+      if (!dragged || dragged.id === account.id || Boolean(dragged.pinned) !== Boolean(account.pinned)) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      const box = row.getBoundingClientRect();
+      clearDropMarks();
+      row.classList.add(event.clientY > box.top + box.height / 2 ? 'drop-after' : 'drop-before');
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('drop-before', 'drop-after'));
+    row.addEventListener('drop', event => {
+      event.preventDefault();
+      const after = row.classList.contains('drop-after');
+      clearDropMarks();
+      if (dragId) moveTo(dragId, account.id, after);
+    });
+    nodes.push(row);
+  });
+  $('arrange-list').replaceChildren(...nodes);
+  if (focus) {
+    const row = $('arrange-list').querySelector(`[data-id="${focus.id}"]`);
+    const wanted = row?.querySelector(`[data-dir="${focus.dir}"]:not(:disabled)`) || row?.querySelector('[data-dir]:not(:disabled)');
+    wanted?.focus();
+  }
+}
+
+function clearDropMarks() {
+  for (const node of $('arrange-list').querySelectorAll('.drop-before, .drop-after')) node.classList.remove('drop-before', 'drop-after');
+}
+
+/** Store the accounts in exactly this order and switch the list to "My order". */
+async function applyOrder(ids, focus = null) {
+  try {
+    await mutate(items => {
+      const byId = new Map(items.map(a => [a.id, a]));
+      const out = ids.map(id => byId.get(id)).filter(Boolean);
+      for (const a of items) if (!ids.includes(a.id)) out.push(a);
+      return out;
+    });
+    await saveSettings({ sort: 'custom' });
+    renderArrange(focus);
+  } catch (error) { toast(error.message, true); }
+}
+
+function moveBy(id, delta) {
+  const list = sortedAccounts();
+  const i = list.findIndex(a => a.id === id), j = i + delta;
+  if (i < 0 || j < 0 || j >= list.length || Boolean(list[i].pinned) !== Boolean(list[j].pinned)) return;
+  const ids = list.map(a => a.id);
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  applyOrder(ids, { id, dir: delta < 0 ? 'up' : 'down' });
+}
+
+function moveTo(id, targetId, after) {
+  const list = sortedAccounts();
+  const moving = list.find(a => a.id === id), target = list.find(a => a.id === targetId);
+  if (!moving || !target || id === targetId || Boolean(moving.pinned) !== Boolean(target.pinned)) return;
+  const ids = list.map(a => a.id).filter(x => x !== id);
+  ids.splice(ids.indexOf(targetId) + (after ? 1 : 0), 0, id);
+  applyOrder(ids, { id, dir: 'up' });
+}
+
+$('s-arrange').addEventListener('click', showArrange);
+$('arrange-done').addEventListener('click', showList);
+$('s-sort').addEventListener('change', async () => { await saveSettings({ sort: $('s-sort').value }); });
 
 /* ================= add account ================= */
 
@@ -1009,6 +1139,7 @@ function openSettings() {
   $('s-lock').value = String(settings.lockMinutes);
   $('s-hide').checked = settings.hide;
   $('s-group').checked = settings.group;
+  $('s-sort').value = settings.sort;
   for (const id of ['pw-form', 'imp-form', 'plain-form', 's-erase-panel']) $(id).hidden = true;
   for (const id of ['pw-msg', 'imp-msg', 'plain-msg']) setMsg(id);
   $('version').textContent = 'AuthVault ' + chrome.runtime.getManifest().version;
@@ -1083,14 +1214,18 @@ $('s-import-file').addEventListener('change', async () => {
   $('s-import-file').value = '';
   if (!file) return;
   try {
-    if (file.size > 2_100_000) throw new Error('too large');
-    const value = JSON.parse(await file.text());
-    readEnvelope(value);
-    pendingImportEnvelope = value;
-    $('imp-pw').value = '';
-    setMsg('imp-msg');
-    togglePanel('imp-form', 'imp-pw');
-  } catch { toast('That is not a valid AuthVault, Totem or Authenticator Vault backup.', true); }
+    if (file.size > 2_100_000) throw new Error('That file is too large to be a backup.');
+    const parsed = parseBackupText(await file.text());
+    if (parsed.kind === 'envelope') {
+      pendingImportEnvelope = parsed.value;
+      $('imp-pw').value = '';
+      setMsg('imp-msg');
+      togglePanel('imp-form', 'imp-pw');
+    } else {
+      showAdd();
+      showImport(parsed.accounts, parsed);
+    }
+  } catch (error) { toast(error.message || 'AuthVault cannot read that file.', true); }
 });
 $('imp-cancel').addEventListener('click', () => { $('imp-form').hidden = true; pendingImportEnvelope = null; });
 $('imp-form').addEventListener('submit', async event => {
@@ -1103,9 +1238,14 @@ $('imp-form').addEventListener('submit', async event => {
     let added = 0;
     await mutate(items => {
       const out = [...items];
+      let pins = pinnedCount(out);
       for (const account of opened.accounts) {
         if (out.length >= MAX_ACCOUNTS) throw new Error('Vault storage limit reached.');
-        if (!out.some(existing => sameAccount(existing, account))) { out.push({ ...account, id: crypto.randomUUID() }); added++; }
+        if (!out.some(existing => sameAccount(existing, account))) {
+          const pinned = Boolean(account.pinned) && pins < MAX_PINS;
+          if (pinned) pins++;
+          out.push({ ...account, id: crypto.randomUUID(), pinned }); added++;
+        }
       }
       return out;
     });
@@ -1162,7 +1302,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (!$('modal').hidden) { closeModal(false); return; }
     if (currentView === 'list' && query) { $('search').value = ''; query = ''; renderList(); }
-    else if (['add', 'edit', 'settings'].includes(currentView) && session) showList();
+    else if (['add', 'edit', 'settings', 'arrange'].includes(currentView) && session) showList();
   } else if (event.key === '/' && currentView === 'list' && !typing) {
     event.preventDefault();
     $('search').focus();

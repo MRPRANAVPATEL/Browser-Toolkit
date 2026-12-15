@@ -36,10 +36,18 @@ Switching the option back on removes the stored key.
 - **Add accounts four ways:** paste a setup key, paste an `otpauth://` link, choose / drop / paste (Ctrl+V) a QR image, or **scan the QR code on the tab you're looking at**.
 - **Move from Google Authenticator:** paste its export link or scan its export QR; pick which accounts to import. Several `otpauth://` links pasted at once import together.
 - **Fill into page:** the arrow button on a card types the code into the page's verification box (also handles split one-digit boxes). It only runs when you press it.
-- **Organise:** search (press `/`), pin favourites, rename, view the setup key.
+- **Organise:** search (press `/`), rename, view the setup key.
+- **Arrange accounts** (Settings → Arrange accounts): drag the handle or use the arrows to put accounts in any order. **Pin up to 3** accounts with the star; pinned ones always stay on top. Settings → Order switches between *My order* and *A to Z* (A to Z is the default until you arrange something).
 - **Backups:** encrypted backup file, merge-import from a backup, plain `otpauth://` export (clearly marked unencrypted) for moving to another app.
 - **Change master password**, **hide codes until clicked**, digit grouping. **Lock now** and **Open in a full tab** are in Settings.
 - **Restores earlier backups** from the first "Authenticator Vault" script and from the "Totem" build.
+- **Import from .json or .txt files** (Settings → Import from a backup, or on the first screen). AuthVault looks at what is inside, not the file name:
+  - an encrypted AuthVault / Totem / Authenticator Vault backup, even if it was saved as `.txt` (asks for that backup's password);
+  - a text file of `otpauth://` links (one per line, labels or notes around them are fine) or Google Authenticator export links;
+  - plain JSON exports that list accounts with their keys (Aegis, 2FAS and similar layouts);
+  - simple lines such as `GitHub, alice@x.com, JBSWY3DPEHPK3PXP`.
+
+  Plain files are shown as a list so you choose which accounts to add; ones you already have are marked and unticked. Plain files contain your keys unencrypted, so delete them afterwards.
 
 ## Look
 

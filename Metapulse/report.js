@@ -1,84 +1,77 @@
-import {getFindings, report} from './review.js'
+import {score} from './review.js'
+import {classify, linkSummary} from './links.js'
 
-function contentRows(page, pixel, network, linkAudit) {
-  const rows = [['Page', 'URL', page.url]]
-  for (const [label, items] of [
-    ['Title', page.titles],
-    ['Meta description', page.descriptions],
-    ['Canonical', page.canonicals.map(item => item.url || item.raw)],
-    ['Robots meta', page.robots.map(item => item.key + ': ' + item.value)]
-  ]) for (const value of items.length ? items : ['(missing)']) rows.push(['Metadata', label, value || '(empty)'])
-  rows.push(['Language', 'HTML lang', page.language || '(missing)'])
-  for (const item of page.alternates) rows.push(['Hreflang', item.language, item.url || item.rawUrl])
-  for (const item of page.headings) rows.push(['Headings', 'H' + item.level, item.text])
-  rows.push(['Images', 'Total', page.images.total], ['Images', 'Missing alt', page.images.missing], ['Images', 'Empty alt', page.images.empty])
-  for (const item of page.images.examples) rows.push(['Images', 'Missing alt example', item])
-  for (const [type, count] of Object.entries(page.schema.types)) rows.push(['JSON-LD', type, count])
-  for (const key of ['title', 'description', 'image']) {
-    if (page.openGraph[key]) rows.push(['Open Graph', key, page.openGraph[key]])
-    if (page.xCard[key]) rows.push(['X card', key, page.xCard[key]])
-  }
-  for (const note of getFindings(page, network, linkAudit)) rows.push(['Findings', 'Check', note])
-  if (network?.header) {
-    rows.push(['Indexing', 'X-Robots-Tag re-check', network.header.xRobots || network.header.result + (network.header.result === 'OK' ? ' · Header absent' : '')])
-    rows.push(['Indexing', 'robots.txt', network.robots.result + ' · ' + network.robots.url])
-    for (const s of network.sitemaps) rows.push(['Sitemap', s.status ?? s.result, s.url + ' · ' + s.result])
-  } else rows.push(['Indexing', 'Network status', 'Not run'])
-  const status = new Map((linkAudit?.results || []).map(item => [item.url, item]))
-  for (const link of page.links) {
-    const url = new URL(link.url)
-    url.hash = ''
-    const checked = status.get(url.href)
-    const labels = [link.nofollow ? 'nofollow' : '', checked?.result || 'Unchecked', checked?.status || ''].filter(Boolean).join(' · ')
-    rows.push(['Links', labels, link.url])
-  }
-  if (!pixel) rows.push(['Pixel Check', 'Snapshot', 'Unavailable'])
-  else if (!pixel.tags.length) rows.push(['Pixel Check', 'Snapshot', 'No supported tags detected'])
-  for (const tag of pixel?.tags || []) rows.push(['Tracking tags', tag.platform, (tag.ids.join(', ') || '(ID not visible)') + ' · ' + tag.evidence.join(', ')])
-  for (const event of pixel?.events || []) rows.push(['Tracking events', [event.platform, event.id, event.source].filter(Boolean).join(' · '), event.name + ' × ' + event.count])
-  return rows
-}
+const label = level => ({error: 'ERROR', warn: 'WARN', info: 'INFO', ok: 'OK'})[level]
+const first = items => items.find(Boolean) ?? ''
+const dash = text => text || '(missing)'
+const eventLine = event => event.name + (event.count > 1 ? ' ×' + event.count : '') +
+  (event.params?.value ? ' (' + event.params.value + (event.params.currency ? ' ' + event.params.currency : '') + ')' : '')
 
-export function copySummary(page, pixel, network, linkAudit) {
-  const notes = getFindings(page, network, linkAudit)
-  const output = report(page, notes).replace('MetaLens ·', 'Metapulse ·')
-  const tags = pixel?.tags.map(tag => tag.platform + (tag.ids.length ? ' (' + tag.ids.join(', ') + ')' : '')) || []
-  const header = network?.header
-  const links = linkAudit?.results || []
-  return [
-    output,
-    '',
-    'Tracking tags: ' + (tags.join(', ') || (pixel ? 'none detected' : 'unavailable')),
-    'Tracking event rows: ' + (pixel?.events.length ?? 'unavailable'),
-    'Header check: ' + (header ? header.xRobots || header.result : 'not run'),
-    'Links checked: ' + links.length
-  ].join('\n')
-}
-
-function markdownCell(value) {
-  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-    .replace(/[\\|*_`[\]]/g, char => '\\' + char).replace(/[\r\n]+/g, ' ')
-}
-
-export function toMarkdown(page, pixel, network, linkAudit) {
-  const rows = contentRows(page, pixel, network, linkAudit)
-  const sectionNames = [...new Set(rows.map(row => row[0]))]
-  const title = ['# Metapulse audit', '', markdownCell(page.url), '']
-  for (const name of sectionNames) {
-    title.push('## ' + name, '', '| Check | Result |', '| --- | --- |')
-    for (const row of rows.filter(row => row[0] === name)) {
-      title.push('| ' + markdownCell(row[1]) + ' | ' + markdownCell(row[2]) + ' |')
+export function markdown({page, analysis, pixels, linkResults = {}}) {
+  const result = score(analysis.findings)
+  const lines = [
+    '# Metapulse report', '', '**' + page.url + '**', '', 'SEO health: **' + result.value + '/100** (' + result.label + ')', '',
+    '## Key tags', '',
+    '- Title: ' + dash(first(page.titles)),
+    '- Meta description: ' + dash(first(page.descriptions)),
+    '- Canonical: ' + dash(first(page.canonicals.map(item => item.url || item.raw))),
+    '- Robots meta: ' + (page.robots.map(item => item.key + ': ' + item.value).join(' | ') || '(none)'),
+    '- Language: ' + dash(page.lang),
+    '- Headings: ' + page.headingTotal + ' total, ' + page.h1Total + ' H1',
+    '- Images: ' + page.images.total + ' total, ' + page.images.missing + ' missing alt',
+    '- Words: ' + page.text.words,
+    '- Links: ' + page.linkTotals.internal + ' internal, ' + page.linkTotals.external + ' external, ' + page.linkTotals.nofollow + ' nofollow',
+    '- Structured data: ' + (Object.keys(page.schema.types).join(', ') || '(none)'), '',
+    '## Findings', ''
+  ]
+  lines.push(...(analysis.findings.length ? analysis.findings.map(item => '- **' + label(item.level) + '** ' + item.text) : ['- No issues found.']))
+  const summary = linkSummary(page.links, linkResults)
+  if (summary.checked) {
+    lines.push('', '## Link check', '', summary.checked + ' checked: ' + summary.ok + ' OK, ' + summary.warn + ' redirects or timeouts, ' + summary.error + ' broken.')
+    for (const link of page.links) {
+      const state = classify(linkResults[link.href])
+      if (state.level === 'error' || state.level === 'warn') lines.push('- ' + state.label + ' ' + link.href + (linkResults[link.href]?.finalUrl ? ' → ' + linkResults[link.href].finalUrl : ''))
     }
-    title.push('')
   }
-  return title.join('\n')
+  lines.push('', '## Tracking', '')
+  if (!pixels.trackers.length) lines.push('- No tracking pixels detected.')
+  for (const item of pixels.trackers) {
+    lines.push('- **' + item.name + '**' + (item.ids.length ? ': ' + item.ids.map(entry => entry.id).join(', ') : ''))
+    if (item.events.length) lines.push('  - Events seen: ' + item.events.map(eventLine).join(', '))
+  }
+  for (const item of pixels.findings) lines.push('- **' + label(item.level) + '** ' + item.text)
+  return lines.join('\n')
 }
 
-export function toCsv(page, pixel, network, linkAudit) {
-  const rows = [['Section', 'Check', 'Result'], ...contentRows(page, pixel, network, linkAudit)]
-  return '\uFEFF' + rows.map(row => row.map(value => {
-    const text = String(value)
-    const safe = /^(?:\s*[=+\-@]|[\t\r\n])/.test(text) ? "'" + text : text
-    return '"' + safe.replaceAll('"', '""') + '"'
-  }).join(',')).join('\r\n') + '\r\n'
+export function clientSummary({page, analysis, pixels}) {
+  const result = score(analysis.findings)
+  const needs = analysis.findings.filter(item => item.level !== 'info').map(item => item.text)
+  const lines = [
+    'Website check for ' + page.host + ' (' + new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long', year: 'numeric'}) + ')', '',
+    'Overall SEO health of this page: ' + result.value + ' out of 100 (' + result.label.toLowerCase() + ').', '',
+    'What looks good:', ...(analysis.passes.length ? analysis.passes.slice(0, 8).map(text => '- ' + text) : ['- Nothing to highlight yet.']), '',
+    'What needs attention:', ...(needs.length ? needs.map(text => '- ' + text) : ['- Nothing urgent.']), '', 'Tracking on this page:'
+  ]
+  if (!pixels.trackers.length) lines.push('- No marketing or analytics tracking was detected.')
+  for (const item of pixels.trackers) {
+    const ids = item.ids.map(entry => entry.id).join(', ')
+    const events = item.events.length ? ' Seen: ' + item.events.map(event => event.name).join(', ') + '.' : ''
+    lines.push('- ' + item.name + (ids ? ' (' + ids + ')' : '') + ' is installed.' + events)
+  }
+  for (const item of pixels.findings.filter(entry => entry.level === 'warn')) lines.push('- Please review: ' + item.text)
+  return lines.join('\n')
+}
+
+export function json({page, analysis, pixels, linkResults = {}}) {
+  return JSON.stringify({generatedAt: new Date().toISOString(), score: score(analysis.findings), page, findings: analysis.findings, passes: analysis.passes, pixels, linkResults}, null, 2)
+}
+
+export function linksCsv(page, linkResults) {
+  const cell = value => '"' + String(value ?? '').replace(/"/g, '""') + '"'
+  const rows = [['url', 'type', 'anchor text', 'status', 'redirected to', 'nofollow', 'times linked']]
+  for (const link of page.links) {
+    const result = linkResults[link.href]
+    rows.push([link.href, link.internal ? 'internal' : 'external', link.text, result ? (result.status || result.error) : '', result?.finalUrl ?? '', link.nofollow ? 'yes' : '', link.count])
+  }
+  return rows.map(row => row.map(cell).join(',')).join('\n')
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="auto">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,67 +10,40 @@
 <body>
   <main>
     <header class="top">
-      <img class="logo" src="icons/48.png" width="36" height="36" alt="">
-      <div class="title"><h1>Metapulse</h1><p id="site"></p></div>
-      <label class="sr-only" for="theme">Theme</label>
-      <select id="theme">
-        <option value="auto">Auto</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-      <button id="scan" type="button">Rescan</button>
+      <img class="logo" src="icons/48.png" alt="" width="30" height="30">
+      <div class="brand">
+        <h1>Metapulse</h1>
+        <p id="host">Reading this page…</p>
+      </div>
+      <div class="tools">
+        <button id="rescan" class="icon" type="button" title="Rescan this page" aria-label="Rescan this page"></button>
+        <div class="menu-wrap">
+          <button id="export" class="icon" type="button" title="Copy or export" aria-label="Copy or export" aria-haspopup="menu" aria-expanded="false"></button>
+          <div id="export-menu" class="menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-export="markdown">Copy report (Markdown)</button>
+            <button type="button" role="menuitem" data-export="client">Copy client summary</button>
+            <button type="button" role="menuitem" data-export="json">Download JSON</button>
+            <button type="button" role="menuitem" data-export="csv">Download links CSV</button>
+          </div>
+        </div>
+        <button id="theme" class="icon" type="button" title="Theme: auto" aria-label="Change theme"></button>
+      </div>
     </header>
-    <p id="status" role="status">Reading the current page…</p>
-    <div id="content" hidden>
-      <nav class="tabs" aria-label="Metapulse sections">
-        <button type="button" class="tab" data-pane="overview" aria-pressed="true">Overview</button>
-        <button type="button" class="tab" data-pane="audit" aria-pressed="false">SEO audit</button>
-        <button type="button" class="tab" data-pane="pixels" aria-pressed="false">Pixel Check</button>
-      </nav>
-      <section id="overview" class="pane" aria-label="Overview">
-        <div id="snapshot"></div>
-        <details id="headings"><summary>Headings</summary><div class="details-body"></div></details>
-        <details id="social"><summary>Social previews</summary><div class="details-body"></div></details>
-        <details id="images"><summary>Image alt text</summary><div class="details-body"></div></details>
-        <details id="schema"><summary>Structured data</summary><div class="details-body"></div></details>
-      </section>
-      <section id="audit" class="pane" aria-label="SEO audit" hidden>
-        <div id="findings" class="card"></div>
-        <details id="languages"><summary>Language and hreflang</summary><div class="details-body"></div></details>
-        <details id="site-audit" open>
-          <summary>Indexing checks</summary>
-          <div class="details-body">
-            <p class="muted">Check the public X-Robots-Tag header, robots.txt, and up to five same-site sitemaps.</p>
-            <button id="check-site" class="action" type="button">Check indexing</button>
-            <div id="site-results" aria-live="polite"></div>
-          </div>
-        </details>
-        <details id="links" open>
-          <summary>Links</summary>
-          <div class="details-body">
-            <p id="link-summary" class="muted"></p>
-            <button id="check-links" class="action" type="button">Check up to 40 same-site links</button>
-            <label for="link-filter" class="sr-only">Filter links</label>
-            <select id="link-filter" hidden>
-              <option value="all">All links</option>
-              <option value="errors">HTTP errors and redirects</option>
-              <option value="nofollow">Nofollow</option>
-            </select>
-            <p id="link-progress" role="status"></p>
-            <div id="link-results"></div>
-          </div>
-        </details>
-      </section>
-      <section id="pixels" class="pane" aria-label="Pixel Check" hidden>
-        <p class="muted pixel-tip">A snapshot of tags and events visible in this tab. Interact with the page and rescan to see newer events.</p>
-        <div id="pixel-results"></div>
-      </section>
-      <footer class="export">
-        <button id="copy" type="button" class="primary">Copy summary</button>
-        <button id="markdown" type="button">Markdown</button>
-        <button id="csv" type="button">CSV</button>
-      </footer>
-    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button id="tab-overview" role="tab" type="button" aria-selected="true" aria-controls="view-overview">Overview<span class="badge" hidden></span></button>
+      <button id="tab-preview" role="tab" type="button" aria-selected="false" aria-controls="view-preview" tabindex="-1">Preview</button>
+      <button id="tab-content" role="tab" type="button" aria-selected="false" aria-controls="view-content" tabindex="-1">Content</button>
+      <button id="tab-links" role="tab" type="button" aria-selected="false" aria-controls="view-links" tabindex="-1">Links<span class="badge" hidden></span></button>
+      <button id="tab-pixels" role="tab" type="button" aria-selected="false" aria-controls="view-pixels" tabindex="-1">Pixels<span class="badge" hidden></span></button>
+    </nav>
+    <p id="status" role="status"></p>
+
+    <section id="view-overview" class="view" role="tabpanel" aria-labelledby="tab-overview"></section>
+    <section id="view-preview" class="view" role="tabpanel" aria-labelledby="tab-preview" hidden></section>
+    <section id="view-content" class="view" role="tabpanel" aria-labelledby="tab-content" hidden></section>
+    <section id="view-links" class="view" role="tabpanel" aria-labelledby="tab-links" hidden></section>
+    <section id="view-pixels" class="view" role="tabpanel" aria-labelledby="tab-pixels" hidden></section>
   </main>
 </body>
 </html>

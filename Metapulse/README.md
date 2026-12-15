@@ -1,63 +1,64 @@
 # Metapulse
 
-Metapulse combines MetaLens’s on-page SEO inspector with Pixel Check in one
-Manifest V3 browser extension.
+One click to check a page's SEO health, search and social previews, links and
+tracking pixels. A Manifest V3 extension for Microsoft Edge and Brave (any
+Chromium browser). It replaces MetaLens and adds Pixel Check.
 
 ## Install
 
-1. Download and extract the ZIP.
-2. Open your browser’s **Extensions** page and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the `Metapulse` folder containing
-   `manifest.json`.
-4. Pin Metapulse to the toolbar. The suggested shortcut is **Alt+Shift+M**.
+1. Extract the ZIP and keep the extracted folder.
+2. Open `edge://extensions` or `brave://extensions`.
+3. Enable **Developer mode**, choose **Load unpacked**, and select the
+   `Metapulse` folder that contains `manifest.json`.
+4. Remove the old MetaLens extension so you do not run both.
+5. Shortcut: **Alt+Shift+M** (change it at `edge://extensions/shortcuts` or
+   `brave://extensions/shortcuts`).
 
-## Overview
+## Tabs
 
-Inspect the title, meta description, canonical URL, robots meta tags,
-headings, image alt text, JSON-LD, and social metadata. Click a heading to
-jump to it on the page. The search-result preview uses 60-character title
-and 160-character description guides. Search engines can display different
-titles and snippets.
+- **Overview**: an SEO health score with findings sorted by severity and a list
+  of passed checks. Title and description lengths (characters and pixels),
+  canonical, robots, language and viewport are shown with copy buttons. It also
+  detects the WordPress stack (version, theme, SEO plugin, known plugins) and
+  shows technical details: HTTP status, server, cache and compression headers,
+  `X-Robots-Tag`, robots.txt and sitemap.
+- **Preview**: Google result preview (desktop and mobile) with pixel-based
+  truncation, plus Open Graph and X (Twitter) card previews.
+- **Content**: clickable heading outline (scrolls the page), image alt text,
+  structured data types, hreflang, word count and top words.
+- **Links**: link audit with filters. **Check link status** tests internal links
+  for 200, redirects and 404s. **Also check external links** asks for extra
+  permission to contact other sites. Warns about links to staging or temporary
+  hosts, empty anchors and mixed content.
+- **Pixels** (Pixel Check): finds Meta Pixel, GA4, Universal Analytics, Google
+  Tag Manager, Google Ads, HubSpot, TikTok, LinkedIn, Pinterest, Hotjar and
+  Clarity, with their IDs. Shows events already sent since the page loaded
+  (with value, currency, event ID), commerce-event checklists for Meta and
+  GA4, the recent `dataLayer`, and tracking cookies. It flags double installs,
+  duplicate PageView, Purchase without value or currency, a missing event ID,
+  and legacy Universal Analytics.
 
-## SEO audit
+## Export
 
-Check the document language and hreflang declarations, including duplicate
-codes, missing URLs, and relative URLs. Open **SEO audit** to run the optional
-network checks.
+The export button in the header copies a Markdown report, copies a plain-language
+client summary, downloads JSON, or downloads the links as CSV.
 
-- **Check indexing** re-requests the public page to read `X-Robots-Tag`, checks
-  `/robots.txt`, and tests up to five declared same-origin sitemaps. It tries
-  `/sitemap.xml` when the robots file declares none.
-- **Check links** verifies up to 40 unique public same-origin URLs and lists
-  the response status, redirects, and link-level nofollow flags. The page
-  scanner lists up to 500 unique HTTP(S) URLs. External URLs, query-string
-  URLs, and common account or action URLs remain unchecked.
+## Good to know
 
-Network checks omit credentials. A redirect is reported when seen and is
-not followed. The header check reflects the fresh response, which may differ
-from the originally loaded page.
+- Pixel events are what the page has sent since it loaded. After you click Add to
+  Cart or reach checkout, reopen Metapulse to see the new events. Browsers keep
+  roughly the last 250 requests, and events batched inside a request body (some
+  GA4 hits) show as "event (batched)".
+- A blocked or consent-gated pixel will show as installed with no events.
+- The Google preview is an approximation. Google rewrites titles and snippets.
+- Link checks cover up to 200 internal and 100 external links per run. Sites that
+  block bots may answer 403.
+- Permissions: `activeTab` and `scripting` read the current page when you open the
+  popup, `storage` remembers your theme and tab, `clipboardWrite` powers the copy
+  buttons. Contacting other sites is optional and only requested from the Links tab.
+  Nothing is sent to any server of ours.
 
-## Pixel Check
+## Update
 
-Find detectable **Meta Pixel**, **GA4**, **GTM**, and **HubSpot** tags, IDs,
-and event names in the current page. Metapulse separates observed resource
-requests from queued events and declared scripts. An event name in a queue
-does not confirm delivery to a platform. Trigger an action on the page,
-then reopen Metapulse or use **Rescan**.
-
-Pixel Check uses page scripts, resource timing, and visible tracking queues.
-Browser restrictions, consent rules, server-side tagging, POST bodies,
-iframes, and events that have left the timing buffer can make some events
-unavailable. The extension reads platform IDs and event names, without
-collecting cookies or event payloads.
-
-## Reports and settings
-
-**Copy summary** provides a short plain-text report. Download **Markdown**
-for reviews or **CSV** for spreadsheets. Run the optional SEO checks before
-exporting if you want those results in the report.
-
-Choose **Auto**, **Light**, or **Dark**. Metapulse remembers the theme and
-the selected tab in the current browser profile. It has no backend or account.
-
-> Built for personal use and web development practice. Install it at your own discretion.
+Replace the contents of the old unpacked folder with this release, click
+**Reload** on the extension card, then refresh the webpage.
