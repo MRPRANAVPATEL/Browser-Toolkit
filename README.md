@@ -52,6 +52,18 @@ locally. Open it from the toolbar or use **Alt+Shift+K**.
 
 [**Download Hashsmith**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Hashsmith.zip) · [View source](./Hashsmith/)
 
+### AuthVault
+
+AuthVault generates time-based 2FA codes offline and stores your accounts in an
+encrypted vault. Open it from the toolbar or use **Alt+Shift+A**.
+
+- **Add or import accounts.** Paste a setup key or an `otpauth://` link, scan a QR code, or import an export from Google Authenticator.
+- **Copy or fill codes.** See when a code expires, click to copy it, or use **Fill** to enter it on the current page.
+- **Find accounts quickly.** Search, rename accounts, and pin favorites to the top.
+- **Lock and back up your vault.** Set a master password and choose when the vault locks automatically. Export an encrypted backup to restore or merge accounts later.
+
+[**Download AuthVault**](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AuthVault.zip) · [View source](./AuthVault/)
+
 ## Extensions
 
 | Extension | What it does | Source | Download |
