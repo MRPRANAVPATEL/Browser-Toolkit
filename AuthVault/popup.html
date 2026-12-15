@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuthVault</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="vendor/jsQR.js"></script>
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6C3.9 9.3 2 12 2 12s3.5 6 10 6c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5"/><path d="M5 20h14"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM19.5 14H20M14 19.5V20M18 18h2v2h-2z"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-fill" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <div class="brand"><img src="icons/48.png" alt="" width="30" height="30"><span>AuthVault</span></div>
+      <div class="top-actions" id="top-actions" hidden>
+        <button id="btn-add" class="icon-btn big" type="button" title="Add account" aria-label="Add account"><svg><use href="#i-plus"/></svg></button>
+        <button id="btn-settings" class="icon-btn big" type="button" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- ============ Create / unlock ============ -->
+      <section id="v-gate" class="view gate" hidden>
+        <div class="gate-hero">
+          <img src="icons/128.png" alt="" width="72" height="72" class="gate-logo">
+          <h1 id="gate-title">Create your vault</h1>
+          <p id="gate-sub" class="muted">Choose a master password. It encrypts everything on this device and cannot be recovered if you forget it.</p>
+        </div>
+        <form id="gate-form" autocomplete="off">
+          <fieldset id="gate-fields">
+            <label class="field"><span class="field-label">Master password</span>
+              <span class="input-wrap">
+                <input id="master" type="password" maxlength="256" required autocomplete="current-password">
+                <button type="button" class="eye" data-eye="master" aria-label="Show password"><svg><use href="#i-eye"/></svg></button>
+              </span>
+            </label>
+            <div id="strength" class="strength" hidden aria-live="polite"><i></i><i></i><i></i><i></i><em id="strength-text"></em></div>
+            <label class="field" id="confirm-row"><span class="field-label">Confirm master password</span>
+              <span class="input-wrap">
+                <input id="confirm" type="password" maxlength="256" autocomplete="new-password">
+                <button type="button" class="eye" data-eye="confirm" aria-label="Show password"><svg><use href="#i-eye"/></svg></button>
+              </span>
+            </label>
+            <button id="gate-submit" class="btn primary block" type="submit">Create vault</button>
+          </fieldset>
+        </form>
+        <p id="gate-msg" class="msg" role="alert"></p>
+        <div class="gate-links">
+          <button id="restore-btn" type="button" class="link-btn">Restore from a backup file</button>
+          <input id="restore" type="file" accept=".json,application/json" hidden>
+          <button id="cancel-restore" type="button" class="link-btn" hidden>Cancel restore</button>
+          <button id="forgot" type="button" class="link-btn" hidden>Forgot your password?</button>
+        </div>
+        <div id="forgot-panel" class="notice danger" hidden>
+          <strong>Erase this vault?</strong>
+          <p>Your master password can't be recovered. You can erase the vault and start again; every saved account is lost unless you have a backup file. Type <b>ERASE</b> to confirm.</p>
+          <input id="erase-confirm" type="text" autocomplete="off" spellcheck="false" aria-label="Type ERASE to confirm">
+          <div class="row-end">
+            <button id="erase-cancel" type="button" class="btn ghost small">Cancel</button>
+            <button id="erase-go" type="button" class="btn danger small" disabled>Erase vault</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Account list ============ -->
+      <section id="v-list" class="view list-view" hidden>
+        <div class="searchbar">
+          <label class="search"><svg><use href="#i-search"/></svg>
+            <input id="search" type="search" placeholder="Search accounts" aria-label="Search accounts" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div id="banner" class="banner" hidden>
+          <svg><use href="#i-alert"/></svg>
+          <span>No backup yet. If you lose your master password or this browser profile, your codes are gone.</span>
+          <button id="banner-go" type="button" class="link-btn">Back up</button>
+          <button id="banner-x" type="button" class="icon-btn tiny" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div id="accounts" class="accounts" aria-label="Accounts"></div>
+        <div id="empty" class="empty" hidden>
+          <div class="empty-ring"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
+          <h2>Your vault is ready</h2>
+          <p class="muted">Add your first account by scanning its QR code or pasting the setup key.</p>
+          <button id="empty-add" class="btn primary" type="button"><svg><use href="#i-plus"/></svg><span>Add account</span></button>
+        </div>
+        <p id="no-match" class="muted center" hidden>No accounts match your search.</p>
+      </section>
+
+      <!-- ============ Add account ============ -->
+      <section id="v-add" class="view" hidden>
+        <div class="subhead"><button type="button" class="icon-btn back" data-back aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Add account</h2></div>
+        <div class="scroll">
+          <div id="add-main">
+            <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a QR code image, or paste or drop one here">
+              <svg><use href="#i-qr"/></svg>
+              <div><b>Scan a QR code</b><span class="muted">Drop an image here, paste with Ctrl+V, or click to choose a file</span></div>
+              <input id="qr-file" type="file" accept="image/*" hidden>
+            </div>
+            <button id="btn-scan-tab" class="btn block" type="button" hidden><svg><use href="#i-scan"/></svg><span>Scan the QR code on this tab</span></button>
+            <div class="divider"><span>or enter it manually</span></div>
+            <form id="add-form" autocomplete="off">
+              <label class="field"><span class="field-label">Service</span>
+                <input id="f-issuer" type="text" maxlength="100" placeholder="e.g. GitHub" autocomplete="off">
+              </label>
+              <label class="field"><span class="field-label">Account</span>
+                <input id="f-label" type="text" maxlength="150" placeholder="e.g. you@example.com" autocomplete="off">
+              </label>
+              <label class="field"><span class="field-label">Setup key or otpauth link</span>
+                <span class="input-wrap">
+                  <input id="f-source" type="password" maxlength="4096" autocomplete="off" spellcheck="false" placeholder="JBSW Y3DP EHPK 3PXP">
+                  <button type="button" class="eye" data-eye="f-source" aria-label="Show setup key"><svg><use href="#i-eye"/></svg></button>
+                </span>
+              </label>
+              <details class="adv">
+                <summary>Advanced options</summary>
+                <div class="adv-grid">
+                  <label class="field"><span class="field-label">Algorithm</span>
+                    <select id="f-algo"><option>SHA-1</option><option>SHA-256</option><option>SHA-512</option></select></label>
+                  <label class="field"><span class="field-label">Digits</span>
+                    <select id="f-digits"><option>6</option><option>7</option><option>8</option></select></label>
+                  <label class="field"><span class="field-label">Period (s)</span>
+                    <input id="f-period" type="number" min="1" max="300" value="30" inputmode="numeric"></label>
+                </div>
+                <p class="hint">Leave these alone unless the service told you otherwise. Almost everything uses SHA-1, 6 digits, 30 seconds.</p>
+              </details>
+              <div id="preview" class="preview" hidden><span class="muted">Code preview</span><b id="preview-code"></b></div>
+              <div class="foot">
+                <p id="add-msg" class="msg" role="alert"></p>
+                <button id="add-submit" class="btn primary block" type="submit">Add account</button>
+              </div>
+            </form>
+          </div>
+          <div id="import-panel" hidden>
+            <div class="notice">
+              <strong id="import-title">Found accounts</strong>
+              <p id="import-sub" class="muted"></p>
+            </div>
+            <div class="row-between"><label class="check"><input id="import-all" type="checkbox" checked><span>Select all</span></label><span id="import-count" class="muted"></span></div>
+            <div id="import-list" class="import-list"></div>
+            <p id="import-msg" class="msg" role="alert"></p>
+            <div class="row-end">
+              <button id="import-cancel" type="button" class="btn ghost">Cancel</button>
+              <button id="import-go" type="button" class="btn primary">Import</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Edit account ============ -->
+      <section id="v-edit" class="view" hidden>
+        <div class="subhead"><button type="button" class="icon-btn back" data-back aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Edit account</h2></div>
+        <div class="scroll">
+          <form id="edit-form" autocomplete="off">
+            <label class="field"><span class="field-label">Service</span><input id="e-issuer" type="text" maxlength="100" autocomplete="off"></label>
+            <label class="field"><span class="field-label">Account</span><input id="e-label" type="text" maxlength="150" autocomplete="off"></label>
+            <div class="field"><span class="field-label">Setup key</span>
+              <span class="input-wrap">
+                <input id="e-secret" type="password" readonly spellcheck="false">
+                <button type="button" class="eye" data-eye="e-secret" aria-label="Show setup key"><svg><use href="#i-eye"/></svg></button>
+              </span>
+              <p id="e-meta" class="hint"></p>
+            </div>
+            <p id="edit-msg" class="msg" role="alert"></p>
+            <button id="edit-save" class="btn primary block" type="submit">Save changes</button>
+          </form>
+          <div class="danger-zone">
+            <button id="edit-delete" type="button" class="btn danger-outline block"><svg><use href="#i-trash"/></svg><span>Remove this account</span></button>
+            <div id="edit-delete-confirm" class="notice danger" hidden>
+              <strong>Remove <span id="e-del-name"></span>?</strong>
+              <p>Make sure you can still sign in to that service some other way. Without the setup key you can't get these codes back.</p>
+              <div class="row-end">
+                <button id="edit-delete-cancel" type="button" class="btn ghost small">Cancel</button>
+                <button id="edit-delete-go" type="button" class="btn danger small">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Settings ============ -->
+      <section id="v-settings" class="view" hidden>
+        <div class="subhead"><button type="button" class="icon-btn back" data-back aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Settings</h2></div>
+        <div class="scroll">
+          <div class="group" id="grp-quick">
+            <div class="rows">
+              <button id="btn-lock" type="button" class="row-btn"><span><b>Lock now</b><small>Ask for the master password next time</small></span><svg><use href="#i-lock"/></svg></button>
+              <button id="btn-tab" type="button" class="row-btn"><span><b>Open in a full tab</b><small>A larger window for adding many accounts</small></span><svg><use href="#i-expand"/></svg></button>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Master password</h3>
+            <p class="group-note">Ask for my master password when&hellip;</p>
+            <div class="rows">
+              <label class="row-between setting"><span><b>Unlocking AuthVault</b><small>Each time it is locked or the browser restarts</small></span>
+                <span class="switch"><input id="s-ask-unlock" type="checkbox"><i></i></span></label>
+              <label class="row-between setting"><span><b>Before deleting</b><small>Removing an account or erasing the vault</small></span>
+                <span class="switch"><input id="s-ask-remove" type="checkbox"><i></i></span></label>
+              <label class="row-between setting"><span><b>Before exporting</b><small>Backups, otpauth export and showing setup keys</small></span>
+                <span class="switch"><input id="s-ask-export" type="checkbox"><i></i></span></label>
+              <label class="row-between setting"><span><b>Don&rsquo;t use it</b><small>Never ask. Accounts are kept without password protection on this computer.</small></span>
+                <span class="switch"><input id="s-ask-none" type="checkbox"><i></i></span></label>
+              <button id="s-pw-toggle" type="button" class="row-btn"><span><b>Change master password</b><small>Re-encrypts the vault with a new key</small></span><svg><use href="#i-key"/></svg></button>
+              <form id="pw-form" class="subpanel" hidden autocomplete="off">
+                <label class="field"><span class="field-label">Current password</span><input id="pw-old" type="password" maxlength="256" autocomplete="current-password"></label>
+                <label class="field"><span class="field-label">New password</span><input id="pw-new" type="password" maxlength="256" autocomplete="new-password"></label>
+                <label class="field"><span class="field-label">Confirm new password</span><input id="pw-new2" type="password" maxlength="256" autocomplete="new-password"></label>
+                <p id="pw-msg" class="msg" role="alert"></p>
+                <div class="row-end"><button id="pw-cancel" type="button" class="btn ghost small">Cancel</button><button id="pw-go" type="submit" class="btn primary small">Change password</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Privacy</h3>
+            <div class="rows">
+              <label id="row-lock" class="row-between setting"><span><b>Auto-lock</b><small id="lock-small">Ask for the password again after</small></span>
+                <select id="s-lock" aria-label="Auto-lock">
+                  <option value="0">Popup closes</option>
+                  <option value="1">1 minute</option>
+                  <option value="5">5 minutes</option>
+                  <option value="15">15 minutes</option>
+                  <option value="60">1 hour</option>
+                  <option value="-1">Browser closes</option>
+                </select></label>
+              <label class="row-between setting"><span><b>Hide codes</b><small>Show a code only after you click it</small></span>
+                <span class="switch"><input id="s-hide" type="checkbox"><i></i></span></label>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Display</h3>
+            <div class="rows">
+              <label class="row-between setting"><span><b>Group digits</b><small>Show 123 456 instead of 123456</small></span>
+                <span class="switch"><input id="s-group" type="checkbox"><i></i></span></label>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Backup &amp; import</h3>
+            <div class="rows">
+              <button id="s-backup" type="button" class="row-btn"><span><b>Download encrypted backup</b><small>Always protected by your master password</small></span><svg><use href="#i-download"/></svg></button>
+              <button id="s-import" type="button" class="row-btn"><span><b>Import from a backup</b><small>Adds accounts from an AuthVault backup file</small></span><svg><use href="#i-upload"/></svg></button>
+              <input id="s-import-file" type="file" accept=".json,application/json" hidden>
+              <form id="imp-form" class="subpanel" hidden autocomplete="off">
+                <label class="field"><span class="field-label">Password for that backup</span><input id="imp-pw" type="password" maxlength="256" autocomplete="off"></label>
+                <p id="imp-msg" class="msg" role="alert"></p>
+                <div class="row-end"><button id="imp-cancel" type="button" class="btn ghost small">Cancel</button><button id="imp-go" type="submit" class="btn primary small">Import</button></div>
+              </form>
+              <button id="s-plain" type="button" class="row-btn"><span><b>Export as otpauth links</b><small>Unencrypted text file, for moving to another app</small></span><svg><use href="#i-download"/></svg></button>
+              <form id="plain-form" class="subpanel" hidden autocomplete="off">
+                <div class="notice danger"><strong>This file is not encrypted.</strong><p>Anyone who gets it can generate your codes. Delete it as soon as you&rsquo;ve finished moving your accounts.</p></div>
+                <p id="plain-msg" class="msg" role="alert"></p>
+                <div class="row-end"><button id="plain-cancel" type="button" class="btn ghost small">Cancel</button><button id="plain-go" type="submit" class="btn danger small">Export</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Danger zone</h3>
+            <div class="rows">
+              <button id="s-erase" type="button" class="row-btn danger-text"><span><b>Erase vault</b><small>Deletes every account from this browser</small></span><svg><use href="#i-trash"/></svg></button>
+              <div id="s-erase-panel" class="subpanel notice danger" hidden>
+                <strong>Erase everything?</strong>
+                <p>All accounts are deleted from this browser. Download a backup first if you might want them back. Type <b>ERASE</b> to confirm.</p>
+                <input id="s-erase-confirm" type="text" autocomplete="off" spellcheck="false" aria-label="Type ERASE to confirm">
+                <div class="row-end"><button id="s-erase-cancel" type="button" class="btn ghost small">Cancel</button><button id="s-erase-go" type="button" class="btn danger small" disabled>Erase vault</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about">
+            <svg><use href="#i-info"/></svg>
+            <p>Codes are calculated on this device with no internet access. Your keys never leave it. They depend on your computer's clock, so if a code is rejected, check that the time is set automatically.</p>
+          </div>
+          <p class="version muted" id="version"></p>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+      <form id="modal-form" class="sheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title"></h3>
+        <p id="modal-text" class="muted"></p>
+        <label class="field"><span class="field-label">Master password</span>
+          <input id="modal-pw" type="password" maxlength="256" autocomplete="off"></label>
+        <p id="modal-msg" class="msg" role="alert"></p>
+        <div class="row-end"><button id="modal-cancel" type="button" class="btn ghost small">Cancel</button><button id="modal-go" type="submit" class="btn primary small">Confirm</button></div>
+      </form>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>

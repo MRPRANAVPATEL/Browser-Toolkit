@@ -16,7 +16,7 @@
 
 **Thoughtfully built by Pranav Patel to make everyday browsing and web development easier.**
 
-A collection of browser extensions built for everyday browsing and web development. Includes tools for live CSS editing, SEO and tracking tag audits, asset discovery, DNS lookups, QR codes, and password generation with bcrypt hashing. Each extension includes source code and a downloadable ZIP.
+A collection of browser extensions built for everyday browsing and web development. Includes tools for live CSS editing, SEO and tracking tag audits, asset discovery, DNS lookups, QR codes, password generation with bcrypt hashing, and offline two-factor authentication. Each extension includes source code and a downloadable ZIP.
 
 > Built for personal use and web development practice. Install and use these extensions at your own discretion.
 
@@ -58,6 +58,7 @@ locally. Open it from the toolbar or use **Alt+Shift+K**.
 | --- | --- | --- | --- |
 | StylePin | Inspect the box model, preview CSS changes across elements, and copy the patch. | [Source](./StylePin/) | [StylePin.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/StylePin.zip) |
 | Hashsmith | Generate passwords and passphrases, then create or verify bcrypt hashes locally. | [Source](./Hashsmith/) | [Hashsmith.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Hashsmith.zip) |
+| AuthVault | Generate offline 2FA codes, add accounts from setup keys or QR codes, and keep encrypted backups. | [Source](./AuthVault/) | [AuthVault.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AuthVault.zip) |
 | Tab QR | Create a QR code for the current tab or text you paste. | [Source](./TabQR/) | [TabQR.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/TabQR.zip) |
 | Asset Finder | Find, preview, and download images and backgrounds from a page. | [Source](./AssetFinder/) | [AssetFinder.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/AssetFinder.zip) |
 | Metapulse | Inspect SEO metadata and indexing, check links, detect tracking tags and events, and export audit reports. | [Source](./Metapulse/) | [Metapulse.zip](https://github.com/MRPRANAVPATEL/Browser-Toolkit/raw/refs/heads/main/Metapulse.zip) |
