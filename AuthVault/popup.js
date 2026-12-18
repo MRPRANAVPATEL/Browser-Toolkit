@@ -9,6 +9,7 @@ import {
 import { dataUrlToBlob, decodeBlob } from './qr.js';
 import { fillOtp } from './fill.js';
 import { parseBackupText } from './backupfile.js';
+import { accountsBySite, siteHostname } from './site.js';
 
 /* ================= helpers ================= */
 
@@ -416,8 +417,17 @@ function renderList() {
   const total = session.accounts.length;
   const needle = query.trim().toLowerCase();
   const items = sortedAccounts().filter(a =>
-    !needle || a.issuer.toLowerCase().includes(needle) || a.label.toLowerCase().includes(needle));
-  $('accounts').replaceChildren(...items.map(buildCard));
+    !needle || a.issuer.toLowerCase().includes(needle) ||
+    a.label.toLowerCase().includes(needle) || a.site?.includes(needle));
+  const host = siteHostname(pageTab?.url);
+  const { pinned, related, other } = accountsBySite(items, host);
+  const group = (label, accounts) => accounts.length
+    ? [h('h3', { class: 'arrange-h' }, label), ...accounts.map(buildCard)]
+    : [];
+  const cards = related.length
+    ? [...group('Pinned', pinned), ...group('For ' + host, related), ...group('Other accounts', other)]
+    : items.map(buildCard);
+  $('accounts').replaceChildren(...cards);
   $('empty').hidden = total > 0;
   $('accounts').hidden = total === 0;
   document.querySelector('.searchbar').hidden = total === 0;
@@ -1024,6 +1034,8 @@ function openEdit(id) {
   editingId = id;
   $('e-issuer').value = account.issuer;
   $('e-label').value = account.label;
+  $('e-site').value = account.site || '';
+  $('e-use-site').hidden = !siteHostname(pageTab?.url);
   $('e-secret').value = account.secret;
   $('e-secret').type = 'password';
   $('e-meta').textContent = `${account.algorithm} · ${account.digits} digits · ${account.period} seconds`;
@@ -1035,15 +1047,22 @@ function openEdit(id) {
   $('e-issuer').focus();
 }
 
+$('e-use-site').addEventListener('click', () => {
+  $('e-site').value = siteHostname(pageTab?.url);
+});
+
 $('edit-form').addEventListener('submit', async event => {
   event.preventDefault();
   setMsg('edit-msg');
   const id = editingId;
   try {
     const issuer = $('e-issuer').value, label = $('e-label').value;
+    const siteInput = $('e-site').value.trim();
+    const site = siteHostname(siteInput);
     if (!issuer.trim() && !label.trim()) throw new Error('Add a name for this account.');
+    if (siteInput && !site) throw new Error('Enter a valid website or domain.');
     await mutate(items => items.map(item => item.id === id
-      ? cleanAccount({ ...item, issuer, label }) : item));
+      ? cleanAccount({ ...item, issuer, label, site }) : item));
     showList();
     toast('Saved');
   } catch (error) { setMsg('edit-msg', error.message); }

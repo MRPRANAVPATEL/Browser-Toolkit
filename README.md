@@ -31,6 +31,7 @@ encrypted vault. Open it from the browser toolbar.
 - **Import `.json` and `.txt` files.** In **Settings**, choose **Import from a backup** to restore an encrypted backup or import accounts from a supported plain JSON export or a text file of setup links.
 - **Copy or fill codes.** See when a code expires, click to copy it, or click **Fill** beside an account to insert its current 2FA code into the verification field on the open page.
 - **Rearrange and pin accounts.** Open **Settings → Arrange accounts** and drag accounts or use the arrows to change their order. Use the star to pin up to three accounts at the top. Switch between **My order** and **A to Z** in **Settings**.
+- **See accounts for the current site.** Open AuthVault from the toolbar to see matching accounts below your pins, with the rest of your vault underneath. For an account with a generic name, open **Edit → Website** and enter a domain or choose **Use current website**.
 - **Find and rename accounts.** Search the list or edit an account’s name.
 - **Lock and back up your vault.** Set a master password and choose when the vault locks automatically. Export an encrypted backup to restore or merge accounts later.
 

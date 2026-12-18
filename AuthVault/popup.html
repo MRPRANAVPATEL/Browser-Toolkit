@@ -184,6 +184,11 @@
           <form id="edit-form" autocomplete="off">
             <label class="field"><span class="field-label">Service</span><input id="e-issuer" type="text" maxlength="100" autocomplete="off"></label>
             <label class="field"><span class="field-label">Account</span><input id="e-label" type="text" maxlength="150" autocomplete="off"></label>
+            <div class="field">
+              <label class="field-label" for="e-site">Website (optional)</label>
+              <input id="e-site" type="text" placeholder="example.com" maxlength="253" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button id="e-use-site" type="button" class="link-btn" hidden>Use current website</button>
+            </div>
             <div class="field"><span class="field-label">Setup key</span>
               <span class="input-wrap">
                 <input id="e-secret" type="password" readonly spellcheck="false">

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AuthVault",
   "short_name": "AuthVault",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Offline 2FA codes in an encrypted vault. Scan QR codes, import from Google Authenticator, auto-lock, backups.",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "clipboardWrite", "alarms", "activeTab", "scripting"],

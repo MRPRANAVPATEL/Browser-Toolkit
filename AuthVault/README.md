@@ -37,6 +37,7 @@ Switching the option back on removes the stored key.
 - **Move from Google Authenticator:** paste its export link or scan its export QR; pick which accounts to import. Several `otpauth://` links pasted at once import together.
 - **Fill into page:** the arrow button on a card types the code into the page's verification box (also handles split one-digit boxes). It only runs when you press it.
 - **Organise:** search (press `/`), rename, view the setup key.
+- **Current-site accounts.** Open AuthVault from the toolbar to see matches for the active website below pinned accounts. The rest of the vault stays visible and searchable. AuthVault uses domains in account names and recognizes common service names. To link an account yourself, open **Edit → Website** and enter a domain or choose **Use current website**. A linked domain also matches its subdomains.
 - **Arrange accounts** (Settings → Arrange accounts): drag the handle or use the arrows to put accounts in any order. **Pin up to 3** accounts with the star; pinned ones always stay on top. Settings → Order switches between *My order* and *A to Z* (A to Z is the default until you arrange something).
 - **Backups:** encrypted backup file, merge-import from a backup, plain `otpauth://` export (clearly marked unencrypted) for moving to another app.
 - **Change master password**, **hide codes until clicked**, digit grouping. **Lock now** and **Open in a full tab** are in Settings.
@@ -76,9 +77,10 @@ Light theme only, no theme setting. Warm cream, one brown accent, and red only f
 | `storage` | the encrypted vault and your settings |
 | `clipboardWrite` | copying a code when you click it |
 | `alarms` | the auto-lock timer |
-| `activeTab` + `scripting` | only when you press **Fill** or **Scan this tab**, on the tab you're looking at |
+| `activeTab` | read the current tab's domain when you open AuthVault and capture the tab when you choose **Scan this tab** |
+| `scripting` | enter a verification code when you choose **Fill** |
 
-There are no host permissions, so AuthVault cannot read or change any site unless you press one of those two buttons.
+Site matching uses the tab's hostname locally. AuthVault reads page content only when you choose **Scan this tab** or **Fill**.
 
 ## Good to know
 

@@ -1,5 +1,7 @@
 // AuthVault - one-time-password maths and account helpers (no browser APIs except Web Crypto).
 
+import { siteHostname } from './site.js';
+
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 export const ALGORITHMS = ['SHA-1', 'SHA-256', 'SHA-512'];
 export const DIGIT_CHOICES = [6, 7, 8];
@@ -101,9 +103,11 @@ export function cleanAccount(raw) {
     throw new Error('This authenticator setup has unsupported settings.');
   }
   const color = Number.isInteger(raw.color) && raw.color >= 0 && raw.color < COLOR_COUNT ? raw.color : null;
+  const site = siteHostname(raw.site);
   return {
     id: typeof raw.id === 'string' && raw.id ? raw.id : crypto.randomUUID(),
     issuer, label, secret, algorithm, digits, period, color,
+    ...(site ? { site } : {}),
     pinned: raw.pinned === true,
     created: Number.isFinite(raw.created) ? raw.created : Date.now()
   };
@@ -255,3 +259,4 @@ export function classifySource(text) {
   if (/^otpauth:/i.test(value)) return 'otpauth';
   return 'key';
 }
+
